@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>NEXUS · Aprende lo que quieras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@700;900&family=EB+Garamond:wght@500;700&family=Fredoka:wght@500;700&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,600;0,700;1,900&family=VT323&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@700;900&family=EB+Garamond:wght@500;700&family=Fredoka:wght@500;700&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,600;0,700;1,900&family=VT323&family=Lora:wght@500;700&family=Patrick+Hand&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -369,6 +372,67 @@ html[data-skin="nature"] body{font-family:Lora,Georgia,serif;background-image:ra
 html[data-skin="nature"] :is(h1,h2,h3,.logo){font-family:Lora,serif}
 html[data-skin="nature"] :is(.card,.module){border-radius:34px 8px}
 html[data-skin="nature"] :is(.btn,.opt){border-radius:20px 6px}
+
+/* ---------- Temas extra ---------- */
+html[data-skin="vapor"]{--violet:var(--t-a1,#ff71ce);--violet-d:var(--t-a1d,#a8347f);--accent2:var(--t-a2,#01cdfe);--accent3:var(--t-a3,#b967ff);--bg:var(--t-bg,#1a0b33);--card:var(--t-card,#2a1250);--line:var(--t-line,#7b4bb7);--s-card2:#3a1a68;--s-surface:#331760;--s-field:#200d42}
+html[data-skin="cyber"]{--violet:var(--t-a1,#fcee0a);--violet-d:var(--t-a1d,#a89d00);--accent2:var(--t-a2,#00f0ff);--accent3:var(--t-a3,#ff003c);--bg:var(--t-bg,#07080d);--card:var(--t-card,#10131d);--line:var(--t-line,#00808a);--s-card2:#181d2b;--s-surface:#171b28;--s-field:#0a0c13}
+html[data-skin="comic"]{--violet:var(--t-a1,#ff5a36);--violet-d:var(--t-a1d,#b82b0c);--accent2:var(--t-a2,#ffcc00);--accent3:var(--t-a3,#2f9bff);--bg:var(--t-bg,#fff6d6);--card:var(--t-card,#ffffff);--line:var(--t-line,#141414);--s-card2:#fffdf3;--s-surface:#ffffff;--s-field:#fffdf3}
+html[data-skin="chalk"]{--violet:var(--t-a1,#f4f1de);--violet-d:var(--t-a1d,#a8a48d);--accent2:var(--t-a2,#a7d8ff);--accent3:var(--t-a3,#ffd6a5);--bg:var(--t-bg,#1f3a30);--card:var(--t-card,#27463a);--line:var(--t-line,#b9c9bf);--s-card2:#2d5042;--s-surface:#305446;--s-field:#1b332a}
+html[data-skin="pirate"]{--violet:var(--t-a1,#e0a93b);--violet-d:var(--t-a1d,#8c6514);--accent2:var(--t-a2,#c8553d);--accent3:var(--t-a3,#7fb7be);--bg:var(--t-bg,#17110b);--card:var(--t-card,#2a1f12);--line:var(--t-line,#7a5a2e);--s-card2:#3a2b19;--s-surface:#342616;--s-field:#1d150c}
+html[data-skin="ocean"]{--violet:var(--t-a1,#4de1ff);--violet-d:var(--t-a1d,#13849c);--accent2:var(--t-a2,#5b8cff);--accent3:var(--t-a3,#7dffcf);--bg:var(--t-bg,#021526);--card:var(--t-card,#06283f);--line:var(--t-line,#14567d);--s-card2:#0a3654;--s-surface:#093250;--s-field:#031c31}
+html[data-skin="egypt"]{--violet:var(--t-a1,#f2c14e);--violet-d:var(--t-a1d,#9c7516);--accent2:var(--t-a2,#2ec4b6);--accent3:var(--t-a3,#e76f51);--bg:var(--t-bg,#12182f);--card:var(--t-card,#1d2444);--line:var(--t-line,#9c8140);--s-card2:#27305a;--s-surface:#232b52;--s-field:#141a34}
+html[data-skin="notebook"]{--violet:var(--t-a1,#3b5bdb);--violet-d:var(--t-a1d,#1f36a0);--accent2:var(--t-a2,#e8590c);--accent3:var(--t-a3,#0ca678);--bg:var(--t-bg,#fbf9f1);--card:var(--t-card,#ffffff);--line:var(--t-line,#b9c4e0);--s-card2:#fdfcf7;--s-surface:#ffffff;--s-field:#fdfcf7}
+html[data-skin="hacker"]{--violet:var(--t-a1,#00ff66);--violet-d:var(--t-a1d,#00993d);--accent2:var(--t-a2,#35d07f);--accent3:var(--t-a3,#b6ff00);--bg:var(--t-bg,#000000);--card:var(--t-card,#04110a);--line:var(--t-line,#0c6b32);--s-card2:#071a0f;--s-surface:#06160d;--s-field:#000000}
+html[data-skin="space"]{--violet:var(--t-a1,#a78bfa);--violet-d:var(--t-a1d,#6043c4);--accent2:var(--t-a2,#f472b6);--accent3:var(--t-a3,#38bdf8);--bg:var(--t-bg,#03030f);--card:var(--t-card,#0d0e24);--line:var(--t-line,#2b2f66);--s-card2:#161839;--s-surface:#121432;--s-field:#070819}
+html[data-skin="vapor"] body{font-family:'Space Grotesk',sans-serif;background-image:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--violet) 22%,transparent)),repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent2) 22%,transparent) 0 1px,transparent 1px 28px);background-size:auto}
+html[data-skin="vapor"] :is(h1,h2,h3,.logo){font-family:'Space Grotesk',sans-serif}
+html[data-skin="vapor"] h1{text-shadow:3px 3px 0 var(--accent2),-3px -2px 0 var(--violet)}
+html[data-skin="cyber"] body{font-family:'Space Mono',monospace;background-image:linear-gradient(120deg,transparent 80%,color-mix(in srgb,var(--violet) 14%,transparent) 80%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px);background-size:auto}
+html[data-skin="cyber"] :is(h1,h2,h3,.logo){font-family:'Space Mono',monospace}
+html[data-skin="cyber"] :is(.card,.btn,.opt){border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+html[data-skin="cyber"] .card{border-left:5px solid var(--violet)}
+html[data-skin="comic"]{color-scheme:light;--ink:#141414;--muted:#55503f;--green:#35b878;--green-d:#1f8a55;--green-s:#d9f5e6;--red:#e8505f;--red-d:#b3303e;--red-s:#fde0e3;--blue:#4aa8e8;--blue-s:#dff0fd;--gold:#f2b705;--gold-d:#b88900}
+html[data-skin="comic"] :is(.btn.ghost,.chip,.stat,.icon-btn,.skin){background:#fff;box-shadow:none;border:2px solid var(--line)}
+html[data-skin="comic"] .feedback.ok{color:#11603f}html[data-skin="comic"] .feedback.bad{color:#8f1d2a}html[data-skin="comic"] :is(a:not(.btn),.count-head output,.module div){color:#141414}
+html[data-skin="comic"] .hero h1 em{background:none;color:var(--violet-d);-webkit-text-fill-color:var(--violet-d)}html[data-skin="comic"] .btn:disabled{background:#e4e4e4;color:#808080}
+html[data-skin="comic"] body{font-family:Fredoka,'Comic Sans MS',sans-serif;background-image:radial-gradient(rgba(0,0,0,.16) 2px,transparent 2.5px);background-size:14px 14px}
+html[data-skin="comic"] :is(h1,h2,h3,.logo){font-family:Fredoka,'Comic Sans MS',sans-serif}
+html[data-skin="comic"] :is(.card,.btn,.opt,.field,.module){border:3px solid #141414;border-radius:6px;box-shadow:5px 5px 0 #141414}
+html[data-skin="comic"] .btn.primary{background:var(--accent2);color:#141414}
+html[data-skin="comic"] h1{text-transform:uppercase}
+html[data-skin="chalk"] body{font-family:'Patrick Hand',cursive;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:9px 9px}
+html[data-skin="chalk"] :is(h1,h2,h3,.logo){font-family:'Patrick Hand',cursive}
+html[data-skin="chalk"] body{font-size:1.18rem}html[data-skin="chalk"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border:2px dashed var(--line);border-radius:14px 6px 16px 8px}
+html[data-skin="pirate"] body{font-family:'Pirata One',serif;background-image:radial-gradient(60rem 40rem at 50% 0,color-mix(in srgb,var(--violet) 20%,transparent),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px 70px);background-size:auto}
+html[data-skin="pirate"] :is(h1,h2,h3,.logo){font-family:'Pirata One',serif}
+html[data-skin="pirate"] body{font-size:1.15rem;font-family:'EB Garamond',serif}html[data-skin="pirate"] .card{border:4px ridge var(--line);border-radius:10px}
+html[data-skin="ocean"] body{font-family:Fredoka,sans-serif;background-image:radial-gradient(circle at 15% 80%,transparent 14px,rgba(125,255,207,.12) 15px,transparent 17px),radial-gradient(circle at 75% 30%,transparent 24px,rgba(77,225,255,.12) 25px,transparent 27px),linear-gradient(180deg,#0a4a70,transparent 70%);background-size:170px 190px,230px 250px,100% 100%}
+html[data-skin="ocean"] :is(h1,h2,h3,.logo){font-family:Fredoka,sans-serif}
+html[data-skin="ocean"] :is(.card,.module){border-radius:36px 36px 12px 36px}html[data-skin="ocean"] :is(.btn,.opt,.chip){border-radius:999px}
+html[data-skin="egypt"] body{font-family:Cinzel,serif;background-image:repeating-linear-gradient(60deg,color-mix(in srgb,var(--violet) 9%,transparent) 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,color-mix(in srgb,var(--violet) 9%,transparent) 0 2px,transparent 2px 26px);background-size:auto}
+html[data-skin="egypt"] :is(h1,h2,h3,.logo){font-family:Cinzel,serif}
+html[data-skin="egypt"] body{font-family:'EB Garamond',serif;font-size:1.1rem}html[data-skin="egypt"] .card{border-top:8px solid var(--violet);border-bottom:8px solid var(--violet);border-radius:4px}
+html[data-skin="notebook"]{color-scheme:light;--ink:#1f2a52;--muted:#566089;--green:#35b878;--green-d:#1f8a55;--green-s:#d9f5e6;--red:#e8505f;--red-d:#b3303e;--red-s:#fde0e3;--blue:#4aa8e8;--blue-s:#dff0fd;--gold:#f2b705;--gold-d:#b88900}
+html[data-skin="notebook"] :is(.btn.ghost,.chip,.stat,.icon-btn,.skin){background:#fff;box-shadow:none;border:2px solid var(--line)}
+html[data-skin="notebook"] .feedback.ok{color:#11603f}html[data-skin="notebook"] .feedback.bad{color:#8f1d2a}html[data-skin="notebook"] :is(a:not(.btn),.count-head output,.module div){color:#1f2a52}
+html[data-skin="notebook"] .hero h1 em{background:none;color:var(--violet-d);-webkit-text-fill-color:var(--violet-d)}html[data-skin="notebook"] .btn:disabled{background:#e4e4e4;color:#808080}
+html[data-skin="notebook"] body{font-family:'Patrick Hand',cursive;background-image:linear-gradient(90deg,transparent 22px,rgba(232,80,95,.45) 22px 24px,transparent 24px),repeating-linear-gradient(0deg,transparent 0 27px,rgba(59,91,219,.2) 27px 28px);background-size:auto}
+html[data-skin="notebook"] :is(h1,h2,h3,.logo){font-family:'Patrick Hand',cursive}
+html[data-skin="notebook"] body{font-size:1.15rem}html[data-skin="notebook"] :is(.card,.btn,.opt,.field){border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+html[data-skin="hacker"] body{font-family:VT323,monospace;background-image:repeating-linear-gradient(0deg,rgba(0,255,102,.07) 0 1px,transparent 1px 4px);background-size:auto}
+html[data-skin="hacker"] :is(h1,h2,h3,.logo){font-family:VT323,monospace}
+html[data-skin="hacker"]{--ink:#b8ffd0;--muted:#5fc98a}html[data-skin="hacker"] body{font-size:1.25rem}html[data-skin="hacker"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border-radius:0}html[data-skin="hacker"] h1::before{content:"> "}
+html[data-skin="space"] body{font-family:'Space Grotesk',sans-serif;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#cdd,transparent),radial-gradient(2px 2px at 160px 60px,#fff8,transparent),radial-gradient(40rem 30rem at 90% 10%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 70%);background-size:190px 170px,230px 210px,310px 260px,100% 100%}
+html[data-skin="space"] :is(h1,h2,h3,.logo){font-family:'Space Grotesk',sans-serif}
+html[data-skin="space"] .node{box-shadow:0 0 20px -4px var(--violet)}
+.goal{display:flex;align-items:center;gap:12px}.goal>div{flex:1;min-width:0}.goal .ico{font-size:1.7rem}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.badge{border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;font-size:.8rem;font-weight:800}
+.badge span{display:block;font-size:1.9rem}.badge.locked{opacity:.35;filter:grayscale(1)}
+.account{margin-top:18px}
+html[data-skin="vapor"] .chip.on,html[data-skin="cyber"] .chip.on,html[data-skin="chalk"] .chip.on,html[data-skin="pirate"] .chip.on,html[data-skin="ocean"] .chip.on,html[data-skin="egypt"] .chip.on,html[data-skin="hacker"] .chip.on,html[data-skin="space"] .chip.on{color:#0b0b14}
+html[data-skin="comic"] .chip.on,html[data-skin="notebook"] .chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+html[data-skin="vapor"] h1{text-shadow:none}html[data-skin="vapor"] .hero h1 em{background:none;color:var(--violet);-webkit-text-fill-color:var(--violet)}
 /* Adornos y selector */
 .decor{display:flex;justify-content:center;gap:18px;font-size:1.5rem;min-height:0}
 .decor span{animation:float 3s ease-in-out infinite}
@@ -475,7 +539,7 @@ const levelOf = xp => Math.floor(Math.sqrt(Math.max(0, xp) / 50)) + 1;
 const levelStart = level => 50 * (level - 1) * (level - 1);
 const titleOf = level => TITLES[Math.min(TITLES.length - 1, Math.floor((level - 1) / 2))];
 function defaultState() {
-  return { courses: [], folders: [], skin: "original", theme: null, skip: 0, boost: 0, avatar: "🙂", avatars: ["🙂"], lost: null,
+  return { courses: [], folders: [], skin: "original", theme: null, deleted: [], goal: 50, goalDay: null, daily: null, stats: { lessons: 0, perfect: 0, exams: 0 }, skip: 0, boost: 0, avatar: "🙂", avatars: ["🙂"], lost: null,
     rewardedLevel: 0, xpLog: {}, player: null, unsent: 0, outbox: null, xp: 0, gems: 0, streak: 0, best: 0, lastDay: null, days: [], frozen: [],
     freeze: 0, hint: 0, shield: 0, lives: MAX_LIVES };
 }
@@ -492,14 +556,29 @@ function loadState() {
       if (!saved.rewardedLevel) loaded.rewardedLevel = levelOf(loaded.xp);
       return loaded;
     }
-  } catch (e) { console.warn("Progreso guardado ilegible", e); }
+  } catch (e) {
+    console.warn("Progreso guardado ilegible", e);
+    // No se pisa lo dañado: se aparta una copia antes de empezar de cero.
+    storageSet(STORE_KEY + "_dañado", storageGet(STORE_KEY));
+  }
+  // Si falta o está dañado el guardado principal, se recupera la copia diaria.
+  try {
+    const backup = JSON.parse(storageGet(STORE_KEY + "_copia"));
+    if (backup && Array.isArray(backup.courses)) return Object.assign(defaultState(), backup);
+  } catch (e) { console.warn("Copia ilegible", e); }
   return defaultState();
 }
 let state = loadState();
 let storageWarned = false;
 
+let backupDay = null;
 function save() {
-  if (storageSet(STORE_KEY, JSON.stringify(state))) return;
+  markDirty();
+  if (storageSet(STORE_KEY, JSON.stringify(state))) {
+    if (backupDay !== dayString() && storageSet(STORE_KEY + "_copia", JSON.stringify(state, (k, v) => k === "cache" || k === "material" ? undefined : v))) backupDay = dayString();
+    return;
+  }
+  storageRemove(STORE_KEY + "_copia");
   // Si no cabe, se descartan las lecciones en caché (se pueden volver a generar).
   state.courses.forEach(c => { c.cache = {}; });
   if (!storageSet(STORE_KEY, JSON.stringify(state)) && !storageWarned) {
@@ -593,7 +672,17 @@ const SKINS = {
   punk:     { name: "Punk", icon: "🎸", bg: "#0d0d0d", accent: "#ff2e88", decor: ["🎸", "⚡", "💀"] },
   f1:       { name: "F1 / Carreras", icon: "🏎️", bg: "#0e0f13", accent: "#ff3b30", decor: ["🏎️", "🏁", "🏆"] },
   retro:    { name: "Retro arcade", icon: "👾", bg: "#05010f", accent: "#39ff14", decor: ["👾", "🕹️", "⭐"] },
-  nature:   { name: "Naturaleza", icon: "🌿", bg: "#0f1a12", accent: "#8fcf6a", decor: ["🌿", "🍄", "🦋"] }
+  nature:   { name: "Naturaleza", icon: "🌿", bg: "#0f1a12", accent: "#8fcf6a", decor: ["🌿", "🍄", "🦋"] },
+  vapor:    { name: "Vaporwave", icon: "🌴", bg: "#1a0b33", accent: "#ff71ce", decor: ["🌴", "🌅", "🐬"] },
+  cyber:    { name: "Ciberpunk", icon: "🤖", bg: "#07080d", accent: "#fcee0a", decor: ["🤖", "🌃", "🔌"] },
+  comic:    { name: "Cómic", icon: "💥", bg: "#fff6d6", accent: "#ff5a36", decor: ["💥", "🦸", "💬"], light: true },
+  chalk:    { name: "Pizarra", icon: "🍎", bg: "#1f3a30", accent: "#f4f1de", decor: ["🍎", "📐", "✏️"] },
+  pirate:   { name: "Pirata", icon: "🏴‍☠️", bg: "#17110b", accent: "#e0a93b", decor: ["🏴‍☠️", "🦜", "🧭"] },
+  ocean:    { name: "Océano", icon: "🐙", bg: "#021526", accent: "#4de1ff", decor: ["🐠", "🐙", "🐚"] },
+  egypt:    { name: "Egipto", icon: "🐫", bg: "#12182f", accent: "#f2c14e", decor: ["🐫", "🏺", "🐈‍⬛"] },
+  notebook: { name: "Cuaderno", icon: "📓", bg: "#fbf9f1", accent: "#3b5bdb", decor: ["📓", "🖍️", "📎"], light: true },
+  hacker:   { name: "Terminal", icon: "💻", bg: "#000000", accent: "#00ff66", decor: ["💻", "🔐", "🛰️"] },
+  space:    { name: "Galaxia", icon: "🪐", bg: "#03030f", accent: "#a78bfa", decor: ["🪐", "🚀", "☄️"] }
 };
 const currentSkin = () => SKINS[state.skin] || SKINS.original;
 
@@ -1399,6 +1488,262 @@ async function loadBoard(period, token) {
   }
 }
 
+/* ===================== Cuenta de Google y sincronización ===================== */
+const AUTH_KEY = "nexus_auth";     // Sesión.
+const SYNC_KEY = "nexus_sync";     // { user, rev, dirty } de este dispositivo.
+const readJSON = key => { try { return JSON.parse(storageGet(key)); } catch (e) { return null; } };
+let auth = readJSON(AUTH_KEY);
+let syncMeta = readJSON(SYNC_KEY) || { user: null, rev: 0, dirty: false };
+let applyingCloud = false, pushTimer = null, cloudBusy = null, cloudStatus = "";
+let lastSnapshot = null;           // Evita marcar como cambio un guardado idéntico.
+
+const saveMeta = () => storageSet(SYNC_KEY, JSON.stringify(syncMeta));
+const canSignIn = () => rankingReady() && /^https?:$/.test(location.protocol);
+const apiBase = () => RANKING.url.replace(/\/+$/, "");
+
+function markDirty() {
+  // "auth" puede no existir todavía durante el arranque.
+  try { if (!auth || applyingCloud) return; } catch (e) { return; }
+  const snapshot = JSON.stringify(cloudCopy());
+  if (snapshot === lastSnapshot) return;
+  lastSnapshot = snapshot;
+  syncMeta.dirty = true;
+  syncMeta.change = (syncMeta.change || 0) + 1;
+  saveMeta();
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(syncCloud, 3000);
+}
+
+function signIn() {
+  location.assign(apiBase() + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname));
+}
+function storeSession(token) {
+  const payload = JSON.parse(atob(token.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  auth = {
+    access: token.access_token, refresh: token.refresh_token,
+    expires: Date.now() + (Number(token.expires_in) || 3600) * 1000,
+    id: payload.sub, email: payload.email || "tu cuenta"
+  };
+  storageSet(AUTH_KEY, JSON.stringify(auth));
+}
+// Recoge la respuesta de Google tras la redirección.
+function readRedirect() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (!params.has("access_token") && !params.has("error")) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (params.has("error")) return alert("No se pudo iniciar sesión: " + (params.get("error_description") || params.get("error")));
+  try {
+    storeSession(Object.fromEntries(params));
+    // Lo hecho sin sesión se vuelve a unir con la cuenta.
+    if (syncMeta.user === auth.id) { syncMeta.dirty = true; saveMeta(); }
+  } catch (e) { alert("No se pudo leer la sesión. Vuelve a intentarlo."); }
+}
+async function freshToken() {
+  auth = readJSON(AUTH_KEY) || auth; // Otra pestaña puede haber renovado la sesión.
+  if (auth.expires - Date.now() > 60000) return auth.access;
+  const res = await fetch(apiBase() + "/auth/v1/token?grant_type=refresh_token", {
+    method: "POST", headers: { "Content-Type": "application/json", apikey: RANKING.key }, body: JSON.stringify({ refresh_token: auth.refresh })
+  });
+  if (res.status === 400 || res.status === 401) {
+    auth = null;
+    storageRemove(AUTH_KEY);
+    throw new Error("La sesión ha caducado. Vuelve a entrar.");
+  }
+  if (!res.ok) throw new Error("Error " + res.status);
+  storeSession(await res.json());
+  return auth.access;
+}
+async function cloudFetch(path, options = {}) {
+  const headers = { apikey: RANKING.key, Authorization: "Bearer " + await freshToken(), "Content-Type": "application/json" };
+  const res = await fetch(apiBase() + path, Object.assign({ headers }, options));
+  if (!res.ok) throw new Error("Error " + res.status);
+  return res.json();
+}
+
+// Lo que se sube: todo menos las lecciones en caché, que se pueden regenerar.
+const cloudCopy = () => JSON.parse(JSON.stringify(state, (key, value) => key === "cache" ? undefined : value));
+const hasProgress = () => state.courses.length > 0 || state.xp > 0 || state.streak > 0;
+const busyScreen = () => !!session || !!$("#cancelBtn") || reading;
+
+function adopt(data) {
+  const caches = Object.fromEntries(state.courses.map(c => [c.id, c.cache]));
+  state = Object.assign(defaultState(), data);
+  state.courses.forEach(c => { c.cache = caches[c.id] || {}; });
+}
+function combine(remote) {
+  const local = state;
+  adopt(remote);
+  mergeProgress(Object.assign({ courses: [] }, local));
+  state.unsent = local.unsent;
+  state.outbox = local.outbox;
+}
+
+function syncCloud() {
+  if (!auth || !rankingReady()) return Promise.resolve();
+  if (cloudBusy) return cloudBusy;
+  cloudBusy = (async () => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const rows = await cloudFetch("/rest/v1/user_progress?select=data,rev");
+      const remote = rows[0];
+      const sameUser = syncMeta.user === auth.id;
+      // Nunca se sustituye lo que está en uso a mitad de una lección.
+      const needsPull = remote && (!sameUser || remote.rev > syncMeta.rev);
+      if (needsPull && (busyScreen() || !$("#courseForm") || $("#modalRoot .modal"))) {
+        cloudStatus = "Hay datos nuevos: se cargarán en la pantalla de inicio"; pushTimer = setTimeout(syncCloud, 20000); return; }
+      applyingCloud = true;
+      try {
+        if (syncMeta.user && !sameUser) {
+          // Otra cuenta en este dispositivo: no se mezclan los progresos.
+          adopt(remote ? remote.data : defaultState());
+          syncMeta = { user: auth.id, rev: remote ? remote.rev : 0, dirty: !remote };
+        } else if (needsPull) {
+          const mustMerge = !sameUser ? hasProgress() : syncMeta.dirty;
+          if (mustMerge) combine(remote.data); else adopt(remote.data);
+          syncMeta = { user: auth.id, rev: remote.rev, dirty: mustMerge };
+        } else if (!sameUser) {
+          syncMeta = { user: auth.id, rev: 0, dirty: true };
+        }
+        save();
+      } finally { applyingCloud = false; }
+      lastSnapshot = JSON.stringify(cloudCopy());
+      saveMeta();
+      if (needsPull) { applySkin(); renderStats(); if ($("#courseForm")) renderHome(); }
+      if (!syncMeta.dirty) break;
+      const change = syncMeta.change || 0;
+      const rev = Number(await cloudFetch("/rest/v1/rpc/save_progress", { method: "POST", body: JSON.stringify({ p_data: cloudCopy(), p_base: remote ? syncMeta.rev : 0 }) }));
+      if (rev < 0) { syncMeta.rev = remote ? remote.rev - 1 : 0; continue; } // Otro dispositivo guardó antes.
+      syncMeta.rev = rev;
+      syncMeta.dirty = (syncMeta.change || 0) !== change;
+      saveMeta();
+      break;
+    }
+    cloudStatus = "Guardado en tu cuenta";
+  })().catch(e => {
+    cloudStatus = "Sin sincronizar: " + e.message;
+    console.warn(cloudStatus);
+  }).finally(() => {
+    cloudBusy = null;
+    const label = $("#cloudStatus");
+    if (label) label.textContent = cloudStatus;
+    if (!auth && $("#courseForm")) renderHome();
+  });
+  return cloudBusy;
+}
+
+async function signOut() {
+  await syncCloud();
+  if (syncMeta.dirty) {
+    return confirmModal("Hay cambios sin guardar", "No se han podido subir a tu cuenta. Si sales ahora, seguirán solo en este dispositivo.", "Salir igualmente", finishSignOut);
+  }
+  finishSignOut();
+}
+function finishSignOut() {
+  fetch(apiBase() + "/auth/v1/logout", { method: "POST", headers: { apikey: RANKING.key, Authorization: "Bearer " + auth.access } }).catch(() => {});
+  auth = null;
+  storageRemove(AUTH_KEY);
+  renderHome();
+}
+
+function accountCard() {
+  if (auth) {
+    return `<div class="card account"><b>☁️ ${esc(auth.email)}</b><p class="muted note" id="cloudStatus">${esc(cloudStatus || "Sincronizando...")}</p>
+      <div class="row"><button class="btn ghost" id="syncBtn">Sincronizar</button><button class="btn ghost" id="signOutBtn">Cerrar sesión</button></div></div>`;
+  }
+  if (!canSignIn()) return "";
+  return `<div class="card account"><b>☁️ No pierdas tu progreso</b><p class="muted note">Entra con Google y tendrás tus cursos, racha y temas en cualquier dispositivo.</p>
+    <button class="btn blue full" id="signInBtn" style="margin-top:10px">Entrar con Google</button></div>`;
+}
+function bindAccount() {
+  if ($("#signInBtn")) $("#signInBtn").onclick = signIn;
+  if ($("#syncBtn")) $("#syncBtn").onclick = () => { $("#cloudStatus").textContent = "Sincronizando..."; syncCloud(); };
+  if ($("#signOutBtn")) $("#signOutBtn").onclick = signOut;
+}
+
+/* ===================== Retos diarios, logros y práctica ===================== */
+const MISSIONS = [
+  { id: "lessons", icon: "📘", text: "Completa 2 lecciones", target: 2, gems: 10 },
+  { id: "perfect", icon: "⭐", text: "Haz 1 lección perfecta", target: 1, gems: 15 },
+  { id: "practice", icon: "🎯", text: "Haz 1 práctica de errores", target: 1, gems: 10 }
+];
+const ACHIEVEMENTS = [
+  { icon: "👣", name: "Primer paso", test: s => s.stats.lessons >= 1 },
+  { icon: "📚", name: "10 lecciones", test: s => s.stats.lessons >= 10 },
+  { icon: "🏅", name: "Primer examen", test: s => s.stats.exams >= 1 },
+  { icon: "💯", name: "5 perfectas", test: s => s.stats.perfect >= 5 },
+  { icon: "🔥", name: "Racha de 3", test: s => s.best >= 3 },
+  { icon: "🌋", name: "Racha de 7", test: s => s.best >= 7 },
+  { icon: "☄️", name: "Racha de 30", test: s => s.best >= 30 },
+  { icon: "⚡", name: "500 XP", test: s => s.xp >= 500 },
+  { icon: "🧠", name: "2000 XP", test: s => s.xp >= 2000 }
+];
+const GOAL_GEMS = 10;
+function todayDaily() {
+  if (!state.daily || state.daily.day !== dayString()) state.daily = { day: dayString(), lessons: 0, perfect: 0, practice: 0, claimed: [] };
+  return state.daily;
+}
+// Entrega las recompensas de las misiones y del objetivo que se acaben de cumplir.
+function claimRewards() {
+  const daily = todayDaily();
+  MISSIONS.forEach(m => {
+    if (daily[m.id] >= m.target && !daily.claimed.includes(m.id)) { daily.claimed.push(m.id); state.gems += m.gems; }
+  });
+  if ((state.xpLog[dayString()] || 0) >= state.goal && state.goalDay !== dayString()) {
+    state.goalDay = dayString();
+    state.gems += GOAL_GEMS;
+  }
+}
+function renderGoals() {
+  viewToken++;
+  session = null;
+  claimRewards();
+  save();
+  const daily = todayDaily();
+  const xp = state.xpLog[dayString()] || 0;
+  const row = (icon, text, value, target, gems, done) => `<div class="card goal"><span class="ico">${icon}</span><div><b>${text}</b>
+    <div class="track" style="margin-top:6px"><i style="width:${Math.min(100, value / target * 100)}%"></i></div>
+    <small class="muted">${Math.min(value, target)}/${target}</small></div><span>${done ? "✅" : "💎 " + gems}</span></div>`;
+  const mistakes = state.courses.filter(c => wrongQuestions(c).length);
+  show(`<button class="btn ghost" id="backBtn">← Inicio</button>
+    <h2 style="margin-top:20px">🎯 Retos de hoy</h2>
+    ${row("⚡", "Objetivo diario de XP", xp, state.goal, GOAL_GEMS, state.goalDay === dayString())}
+    <label for="goalSelect">Mi objetivo diario</label>
+    <select class="field" id="goalSelect">${[[20, "Tranquilo"], [50, "Normal"], [100, "Intenso"], [200, "Brutal"]].map(([v, n]) => `<option value="${v}" ${v === state.goal ? "selected" : ""}>${n} · ${v} XP</option>`).join("")}</select>
+    ${MISSIONS.map(m => row(m.icon, m.text, daily[m.id], m.target, m.gems, daily.claimed.includes(m.id))).join("")}
+    <h2 style="margin-top:28px">💪 Practicar errores</h2>
+    <p class="muted">Repasa lo que has fallado. No gasta vidas y recuperas una al terminar.</p>
+    ${mistakes.map(c => `<button class="btn ghost full" data-practice="${esc(c.id)}" style="margin-top:10px">${esc(c.emoji)} ${esc(c.title)} (${wrongQuestions(c).length})</button>`).join("") || '<p class="muted">No tienes errores pendientes.</p>'}
+    <h2 style="margin-top:28px">🏆 Logros</h2>
+    <div class="badges">${ACHIEVEMENTS.map(a => `<div class="badge ${a.test(state) ? "" : "locked"}"><span>${a.icon}</span>${a.name}</div>`).join("")}</div>`);
+  $("#backBtn").onclick = renderHome;
+  $("#goalSelect").onchange = e => { state.goal = Number(e.target.value); save(); renderGoals(); };
+  $$("[data-practice]").forEach(b => b.onclick = () => startPractice(b.dataset.practice));
+}
+
+const wrongQuestions = course => (course.bank || []).filter(q => q.wrong);
+function startPractice(courseId) {
+  const course = state.courses.find(c => c.id === courseId);
+  const exercises = course ? shuffle(wrongQuestions(course)).slice(0, 8).map(q => Object.assign({}, q.ex, { review: true })) : [];
+  if (!exercises.length) return;
+  viewToken++;
+  session = { course, index: 0, isPractice: true, lesson: { title: "Práctica de errores", exercises }, step: 0, correct: 0, xp: 0 };
+  renderExercise();
+}
+function finishPractice() {
+  const { course, correct, lesson, xp } = session;
+  state.lives = Math.min(MAX_LIVES, state.lives + 1);
+  if (lesson.exercises.length) { todayDaily().practice++; registerActivity(); }
+  claimRewards();
+  save();
+  session = null;
+  syncXP();
+  show(`<div class="state"><div style="font-size:4rem">💪</div><h1>¡Práctica terminada!</h1>
+    <p>${correct}/${lesson.exercises.length} aciertos · +${xp} XP · ❤️ +1</p>
+    <div class="row"><button class="btn ghost" id="homeAgain">Inicio</button><button class="btn" id="courseAgain">Ver el curso</button></div></div>`);
+  $("#homeAgain").onclick = renderHome;
+  $("#courseAgain").onclick = () => renderCourse(course.id);
+  playSound("win");
+}
+
 /* ===================== Pantalla principal ===================== */
 let attachments = [];   // Archivos leídos para el curso que se está preparando.
 let draft = { topic: "", level: LEVELS[0], lang: "es-ES", total: 12, length: "normal" };
@@ -1443,7 +1788,9 @@ function renderHome() {
         ${["Inteligencia artificial", "Finanzas personales", "Astronomía", "Historia del arte"].map(t => `<button type="button" class="chip topic-chip">${t}</button>`).join("")}
       </div>
     </form>
-    <button class="btn ghost full" id="rankingBtn" style="margin-top:18px">🏆 Clasificación · Nivel ${levelOf(state.xp)}</button>
+    ${accountCard()}
+    <button class="btn ghost full" id="goalsBtn" style="margin-top:18px">🎯 Retos, práctica y logros · ${Math.min(state.xpLog[dayString()] || 0, state.goal)}/${state.goal} XP</button>
+    <button class="btn ghost full" id="rankingBtn" style="margin-top:12px">🏆 Clasificación · Nivel ${levelOf(state.xp)}</button>
     <div class="section-head"><h2>Mis cursos</h2><button class="chip" id="newFolder">📁 Nueva carpeta</button></div>
     ${courses}
   `);
@@ -1477,11 +1824,14 @@ function renderHome() {
   $$(".topic-chip").forEach(chip => chip.onclick = () => { $("#topic").value = chip.textContent; readDraft(); });
   bindFolders();
   $("#rankingBtn").onclick = () => renderRanking();
+  $("#goalsBtn").onclick = renderGoals;
+  bindAccount();
   $$("[data-open]").forEach(b => b.onclick = () => renderCourse(b.dataset.open));
   $$("[data-delete]").forEach(b => b.onclick = () => {
     const course = state.courses.find(c => c.id === b.dataset.delete);
     confirmModal("¿Eliminar curso?", "Se borrará «" + course.title + "» y su progreso. Conservarás el XP.", "Eliminar", () => {
       state.courses = state.courses.filter(c => c.id !== course.id);
+      state.deleted.push(course.id);
       save();
       renderHome();
     });
@@ -1612,6 +1962,7 @@ function bindFolders() {
     const folder = find(b.dataset.removeFolder);
     confirmModal("¿Quitar carpeta?", "Los cursos de «" + folder.name + "» no se borran: quedarán sin carpeta.", "Quitar", () => {
       state.folders = state.folders.filter(f => f !== folder);
+      state.deleted.push(folder.id);
       state.courses.forEach(c => { if (c.folder === folder.id) delete c.folder; });
       save();
       renderHome();
@@ -2038,9 +2389,11 @@ function finishExam() {
   let bonus = 0;
   if (passed) {
     course.exams = Object.assign({}, course.exams, { [m]: true });
+    if (firstTime) state.stats.exams++;
     if (firstTime) { addXP(50); state.gems += 30; }
     bonus = registerActivity();
   }
+  claimRewards();
   save();
   session = null;
   syncXP();
@@ -2069,9 +2422,9 @@ function normalize(s) {
 }
 
 function renderExercise() {
-  if (!session.isExam && state.lives <= 0) return noLivesModal(renderExercise, () => renderCourse(session.course.id));
+  if (!session.isExam && !session.isPractice && state.lives <= 0) return noLivesModal(renderExercise, () => renderCourse(session.course.id));
   const { lesson, step } = session;
-  if (step >= lesson.exercises.length) return session.isExam ? finishExam() : finishLesson();
+  if (step >= lesson.exercises.length) return session.isExam ? finishExam() : session.isPractice ? finishPractice() : finishLesson();
   const ex = lesson.exercises[step];
   const titles = { multiple: "Elige la respuesta correcta", fill: "Rellena el hueco", order: "Ordena la secuencia", truefalse: "¿Verdadero o falso?", match: "Une las parejas", multiselect: "Marca todas las correctas", classify: "Clasifica", listen: "Escucha y responde", short: "Responde con tus palabras", correct: "Encuentra y corrige el error", dictation: "Dictado" };
   show(`
@@ -2091,6 +2444,7 @@ function renderExercise() {
 function drawHelpers(box, ex) {
   const bar = $("#helpers");
   if (session.isExam) { bar.innerHTML = '<span class="chip">📝 Examen: sin comodines</span>'; return; }
+  if (session.isPractice) { bar.innerHTML = '<span class="chip">🎯 Práctica: no gasta vidas</span>'; return; }
   const current = session;
   const fourOptions = ex.type === "multiple" || ex.type === "listen";
   const paint = () => {
@@ -2444,8 +2798,8 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
   let shielded = false;
   if (ok) {
     session.correct++;
-    if (!exam) { session.xp += 10; addXP(10); }
-  } else if (!exam) {
+    if (!exam) { const points = session.isPractice ? 5 : 10; session.xp += points; addXP(points); }
+  } else if (!exam && !session.isPractice) {
     if (session.shield) { shielded = true; session.shield = false; }
     else state.lives = Math.max(0, state.lives - 1);
   }
@@ -2459,11 +2813,11 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
   playSound(ok ? "ok" : "bad");
   const last = session.step === session.lesson.exercises.length - 1;
   $("#feedback").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
-    <h3>${ok ? "✅ ¡Correcto!" + (exam ? "" : " +10 XP") : "❌ No es correcto"}</h3>
+    <h3>${ok ? "✅ ¡Correcto!" + (exam ? "" : session.isPractice ? " +5 XP" : " +10 XP") : "❌ No es correcto"}</h3>
     ${shielded ? "<p>🛡️ Tu escudo ha evitado perder una vida.</p>" : ""}
     ${ok ? "" : `<p><b>${esc(correctLabel)}</b> ${esc(correctText)}</p>`}
     <p>${esc(explanation)}</p>
-    <button class="btn full ${ok ? "" : "red"}" id="nextBtn" style="margin-top:14px">${last ? (exam ? "Ver resultado" : "Terminar lección") : "Continuar"}</button>
+    <button class="btn full ${ok ? "" : "red"}" id="nextBtn" style="margin-top:14px">${last ? (exam ? "Ver resultado" : (session.isPractice ? "Terminar práctica" : "Terminar lección")) : "Continuar"}</button>
   </div>`;
   const current = session;
   $("#nextBtn").onclick = () => { current.step++; renderExercise(); };
@@ -2494,6 +2848,10 @@ function finishLesson() {
   delete course.cache[index]; // Al repetir se generan ejercicios nuevos.
   state.lives = MAX_LIVES;
   gems += registerActivity();
+  state.stats.lessons++;
+  todayDaily().lessons++;
+  if (perfect) { state.stats.perfect++; todayDaily().perfect++; }
+  claimRewards();
   save();
   session = null;
   syncXP();
@@ -2683,10 +3041,21 @@ function exportProgress() {
 // Fusiona la copia con lo que ya hay: nunca borra cursos ni reduce XP.
 function mergeProgress(data) {
   if (!data || !Array.isArray(data.courses)) throw new Error("formato");
-  const valid = data.courses.filter(c => c && typeof c.id === "string" && isText(c.title) && LANGS[c.lang] &&
+  const gone = new Set([...state.deleted, ...(Array.isArray(data.deleted) ? data.deleted : [])]);
+  state.deleted = [...gone].slice(-300);
+  state.courses = state.courses.filter(c => !gone.has(c.id));
+  state.folders = state.folders.filter(f => !gone.has(f.id));
+  ["lessons", "perfect", "exams"].forEach(k => { state.stats[k] = Math.max(state.stats[k] || 0, Number(data.stats?.[k]) || 0); });
+  if (data.goalDay === dayString()) state.goalDay = data.goalDay;
+  if (data.daily?.day === dayString()) {
+    const mine = todayDaily();
+    ["lessons", "perfect", "practice"].forEach(k => { mine[k] = Math.max(mine[k], Number(data.daily[k]) || 0); });
+    mine.claimed = [...new Set([...mine.claimed, ...(data.daily.claimed || [])])];
+  }
+  const valid = data.courses.filter(c => !gone.has(c?.id)).filter(c => c && typeof c.id === "string" && isText(c.title) && LANGS[c.lang] &&
     Array.isArray(c.modules) && c.modules.every(m => m && Array.isArray(m.lessons)));
   (Array.isArray(data.folders) ? data.folders : []).forEach(f => {
-    if (f && typeof f.id === "string" && isText(f.name) && !state.folders.some(x => x.id === f.id)) state.folders.push({ id: f.id, name: f.name.slice(0, 40), open: !!f.open });
+    if (f && !gone.has(f.id) && f && typeof f.id === "string" && isText(f.name) && !state.folders.some(x => x.id === f.id)) state.folders.push({ id: f.id, name: f.name.slice(0, 40), open: !!f.open });
   });
   valid.forEach(c => {
     c.completed = Object.assign({}, c.completed);
@@ -2697,6 +3066,9 @@ function mergeProgress(data) {
         if (!mine.completed[i] || value === 2) mine.completed[i] = value;
       });
       mine.exams = Object.assign({}, mine.exams, c.exams);
+      if (c.modules.length > mine.modules.length) mine.modules = c.modules;
+      const known = new Set((mine.bank || []).map(q => questionKey(q.ex)));
+      mine.bank = [...(mine.bank || []), ...(c.bank || []).filter(q => !known.has(questionKey(q.ex)))].slice(-BANK_LIMIT);
     }
     else state.courses.push(c);
   });
@@ -2731,7 +3103,12 @@ function importProgress(file) {
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      const count = mergeProgress(JSON.parse(reader.result));
+      const data = JSON.parse(reader.result);
+      // Importar a propósito recupera también lo que se hubiera borrado.
+      const restored = new Set([...(data.courses || []), ...(data.folders || [])].map(x => x.id));
+      state.deleted = state.deleted.filter(id => !restored.has(id));
+      data.deleted = [];
+      const count = mergeProgress(data);
       closeModal();
       renderHome();
       alert("Progreso recuperado: " + count + " curso(s).");
@@ -2822,8 +3199,10 @@ function openSettings() {
     else storageRemove(API_KEY_KEY);
     closeModal();
   };
-  $("#mReset").onclick = () => confirmModal("¿Borrar todo el progreso?", "Se eliminarán cursos, XP y racha. No se puede deshacer.", "Borrar todo", () => {
+  $("#mReset").onclick = () => confirmModal("¿Borrar todo el progreso?", "Se eliminarán cursos, XP y racha" + (auth ? ", también en tu cuenta de Google" : "") + ". No se puede deshacer.", "Borrar todo", () => {
     state = defaultState();
+    storageRemove(STORE_KEY + "_copia");
+    backupDay = null;
     applySkin();
     save();
     renderHome();
@@ -2850,8 +3229,18 @@ document.fonts?.ready.then(drawLinks);
 if (canSpeak) window.speechSynthesis.getVoices();
 
 if (!state.rewardedLevel) state.rewardedLevel = levelOf(state.xp);
+readRedirect();
 applySkin();
+lastSnapshot = JSON.stringify(cloudCopy());
 renderHome();
+syncCloud();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncCloud(); });
+window.addEventListener("online", syncCloud);
+// Pide al navegador que no borre los datos para liberar espacio.
+navigator.storage?.persist?.().catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(e => console.warn("Sin modo instalable", e));
+}
 syncXP();
 window.addEventListener("online", syncXP);
 </script>
