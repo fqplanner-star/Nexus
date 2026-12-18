@@ -16,7 +16,7 @@
   var weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.connection && navigator.connection.saveData);
   window.NEXUS_LITE = saved === "1" || (saved === null && !!weak);
   if (window.NEXUS_LITE) document.documentElement.setAttribute("data-lite", "1");
-  else document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@700;900&family=EB+Garamond:wght@500;700&family=Fredoka:wght@500;700&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,600;0,700;1,900&family=VT323&family=Lora:wght@500;700&family=Patrick+Hand&family=Pirata+One&display=swap" rel="stylesheet">');
+  else document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@700;900&family=EB+Garamond:wght@500;700&family=Fredoka:wght@500;700&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,600;0,700;1,900&family=VT323&family=Lora:wght@500;700&family=Patrick+Hand&family=Pirata+One&family=Shippori+Mincho:wght@600;800&family=Special+Elite&family=Press+Start+2P&family=MedievalSharp&family=Rye&family=Bebas+Neue&display=swap" rel="stylesheet">');
 })();
 </script>
 <style>
@@ -472,6 +472,125 @@ html[data-lite] .btn{border-bottom:3px solid rgba(0,0,0,.25)}
 .stat-box{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stat-box b{display:block;font-size:1.3rem}.stat-box small{color:var(--muted);font-weight:700}
 .chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px}.bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
 .bar-col i{display:block;width:100%;border-radius:5px 5px 2px 2px}.bar-col small{font-size:.65rem;color:var(--muted)}
+.tiles{flex-direction:row!important;flex-wrap:wrap;gap:8px}.tile{min-width:46px;min-height:46px!important;padding:8px 12px!important;text-align:center!important;font-size:1.2rem;font-weight:800}
+.memory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.mem{min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.word{padding:8px 12px!important;min-height:0!important}
+.kbd-key{font-size:.75rem;font-weight:900;opacity:.7}@media(hover:none){.kbd-key{display:none}}
+.kbd-hint{margin-top:18px;text-align:center}@media(hover:none){.kbd-hint{display:none}}
+/* ---------- Tienda ---------- */
+body.in-shop{overflow:hidden}
+.shop{position:fixed;inset:0;z-index:90;overflow-y:auto;color:#3a2615;padding-bottom:96px;
+  background:radial-gradient(60rem 30rem at 50% -5%,rgba(255,214,140,.35),transparent 60%),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 64px),linear-gradient(#5a3a24,#3a2314)}
+.awning{position:relative;height:74px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,#d94f4f 0 36px,#fff1d6 36px 72px);margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.25);
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,radial-gradient(18px 14px at 50% 0,#000 98%,transparent) bottom/36px 14px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat,radial-gradient(18px 14px at 50% 0,#000 98%,transparent) bottom/36px 14px repeat-x}
+.sign{background:#3a2314;color:#ffd98a;font-weight:900;letter-spacing:.06em;padding:6px 16px;border-radius:10px;border:3px solid #ffd98a;font-size:1rem;text-align:center;margin:0 64px 14px}
+.shop-close{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:12px;padding:8px 12px;font-weight:800;background:#fff1d6;color:#3a2314;cursor:pointer}
+.keeper{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:0 16px}
+.keeper-pic{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;font-size:3.4rem;background:radial-gradient(circle at 40% 30%,#ffe9b8,#c98a45);border:4px solid #8a5a2b;box-shadow:0 5px 0 rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bubble{position:relative;flex:1;background:#fff8e6;color:#3a2615;border-radius:18px;padding:12px 14px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff8e6;border-left:0}
+.shop-tabs{display:flex;gap:8px;max-width:760px;margin:16px auto 0;padding:0 16px;overflow-x:auto}
+.shop-tabs button{flex:1;min-width:max-content;border:0;border-radius:14px 14px 0 0;padding:10px 14px;font-weight:800;background:#7a4d2a;color:#ffe9c4;cursor:pointer}
+.shop-tabs button.on{background:#c98a45;color:#2b180c}
+.shelf{max-width:760px;margin:0 auto;padding:16px;background:linear-gradient(#c98a45,#b87a38);border-radius:0 0 18px 18px;min-height:280px}
+.goods,.costumes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px}
+.costumes{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.product{position:relative;background:#fff3d6;color:#3a2615;border:3px solid #8a5a2b;border-radius:16px;padding:12px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;box-shadow:0 8px 0 #7a4d2a}
+.product h4{font-size:1rem}.product p{font-size:.8rem;line-height:1.25;color:#6b4a2b}.stock{font-size:.75rem;font-weight:800;color:#8a5a2b}
+.prod-ico{font-size:3.2rem;line-height:1;filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
+.price{margin-top:auto;border:0;border-radius:10px;padding:8px 14px;font-weight:900;background:#2b8a5a;color:#fff;box-shadow:0 3px 0 #1c5c3b;cursor:pointer;font-size:.9rem}
+.price.poor{background:#a08a73;box-shadow:0 3px 0 #6f5d4b}.product.sold{opacity:.7}.product.sold .price{background:#8a8a8a;box-shadow:none}
+.product.special{border-color:#d94f4f;background:#fff0d0}.costume{cursor:pointer}.costume.wearing{outline:4px solid #2b8a5a}
+.product:hover{transform:translateY(-3px)}
+.shop-note{font-size:.85rem;font-weight:700;color:#2b180c;margin-bottom:12px}
+.shop-counter{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(#8a5a2b,#5e3a1c);border-top:5px solid #3a2314;color:#ffe9c4}
+.purse{font-size:1.15rem;font-weight:900;background:#2b180c;padding:6px 14px;border-radius:999px;color:#ffd98a}.shop-counter small{font-size:.72rem;opacity:.85;flex:1;min-width:150px}
+@media(max-width:520px){.keeper-pic{width:72px;height:72px;font-size:2.6rem}.goods{grid-template-columns:repeat(2,minmax(0,1fr))}.sign{margin:0 56px 14px;font-size:.8rem}}
+html[data-lite] .awning{box-shadow:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 18px;border-radius:999px;z-index:120;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+@keyframes bump{50%{transform:scale(1.4)}}.bump{display:inline-block;animation:bump .45s}
+.chest-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;font:inherit;color:var(--ink)}
+.chest-card>span{font-size:2.4rem}.chest-card.ready{cursor:pointer;border:2px solid var(--gold,#ffca55);background:linear-gradient(110deg,var(--card) 40%,color-mix(in srgb,var(--gold,#ffca55) 25%,var(--card)) 50%,var(--card) 60%) 0 0/250% 100%;animation:sheen 3s linear infinite}
+.chest-card.ready>span{animation:float 2s ease-in-out infinite}.chest-card.done{opacity:.6}
+@keyframes sheen{to{background-position:-150% 0}}
+.chest-open{text-align:center}.chest-ico{font-size:5rem;line-height:1.2}.chest-ico.shaking{animation:shake .25s linear infinite}
+.prize{font-size:1.5rem;font-weight:900;margin:8px 0;animation:pop .4s}
+.stars{display:block;color:var(--gold,#ffca55);font-size:.8rem;letter-spacing:2px;text-align:center;margin-top:2px}
+.big-stars{display:flex;justify-content:center;gap:6px;font-size:3.6rem;line-height:1}.big-stars span{color:var(--line);display:inline-block}
+.big-stars span.on{color:var(--gold,#ffca55);text-shadow:0 0 18px color-mix(in srgb,var(--gold,#ffca55) 60%,transparent);animation:starIn .6s backwards cubic-bezier(.3,1.6,.5,1)}
+@keyframes starIn{from{transform:scale(0) rotate(-120deg);opacity:0}}
+.welcome ol{margin:8px 0 0 20px;line-height:1.6}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.card.course{transition:transform .15s,border-color .15s}.card.course:hover{transform:translateY(-2px);border-color:var(--violet)}
+
+/* ---------- Temas extra 2 ---------- */
+html[data-skin="samurai"]{--violet:var(--t-a1,#e63946);--violet-d:var(--t-a1d,#9b1d28);--accent2:var(--t-a2,#c9a227);--accent3:var(--t-a3,#8d99ae);--bg:var(--t-bg,#120e0e);--card:var(--t-card,#1d1717);--line:var(--t-line,#5a3a3a);--s-card2:#261d1d;--s-surface:#221a1a;--s-field:#160f0f}
+html[data-skin="steam"]{--violet:var(--t-a1,#cd7f32);--violet-d:var(--t-a1d,#7d4a17);--accent2:var(--t-a2,#b5a642);--accent3:var(--t-a3,#7fa99b);--bg:var(--t-bg,#1c140d);--card:var(--t-card,#2b1f14);--line:var(--t-line,#7a5a35);--s-card2:#382918;--s-surface:#33251a;--s-field:#20170e}
+html[data-skin="pixel"]{--violet:var(--t-a1,#ffec27);--violet-d:var(--t-a1d,#b5a100);--accent2:var(--t-a2,#ff77a8);--accent3:var(--t-a3,#29adff);--bg:var(--t-bg,#1d2b53);--card:var(--t-card,#2a3b73);--line:var(--t-line,#5f7bd1);--s-card2:#34488a;--s-surface:#304282;--s-field:#172146}
+html[data-skin="fantasy"]{--violet:var(--t-a1,#c9a227);--violet-d:var(--t-a1d,#7a6210);--accent2:var(--t-a2,#a32525);--accent3:var(--t-a3,#3f7d58);--bg:var(--t-bg,#181210);--card:var(--t-card,#2a2118);--line:var(--t-line,#6b5434);--s-card2:#352a1e;--s-surface:#30261b;--s-field:#1d1611}
+html[data-skin="candy"]{--violet:var(--t-a1,#ff6fb5);--violet-d:var(--t-a1d,#c2377f);--accent2:var(--t-a2,#5ad1c8);--accent3:var(--t-a3,#ffb84d);--bg:var(--t-bg,#fff0f7);--card:var(--t-card,#ffffff);--line:var(--t-line,#ffc2de);--s-card2:#fff7fb;--s-surface:#ffffff;--s-field:#fff7fb}
+html[data-skin="western"]{--violet:var(--t-a1,#b5532a);--violet-d:var(--t-a1d,#7a3315);--accent2:var(--t-a2,#3d6b8c);--accent3:var(--t-a3,#d99a2b);--bg:var(--t-bg,#f3e2c0);--card:var(--t-card,#fff6e0);--line:var(--t-line,#c9a46b);--s-card2:#fff9ea;--s-surface:#fff6e0;--s-field:#fff9ea}
+html[data-skin="arctic"]{--violet:var(--t-a1,#2e86de);--violet-d:var(--t-a1d,#1b4f8a);--accent2:var(--t-a2,#48dbfb);--accent3:var(--t-a3,#a29bfe);--bg:var(--t-bg,#eaf6ff);--card:var(--t-card,#ffffff);--line:var(--t-line,#bcdcf5);--s-card2:#f4faff;--s-surface:#ffffff;--s-field:#f4faff}
+html[data-skin="sunset"]{--violet:var(--t-a1,#ff7e5f);--violet-d:var(--t-a1d,#b54a33);--accent2:var(--t-a2,#feb47b);--accent3:var(--t-a3,#b06ab3);--bg:var(--t-bg,#1a0f2e);--card:var(--t-card,#2b1840);--line:var(--t-line,#6b3b7c);--s-card2:#37204f;--s-surface:#331d49;--s-field:#210f35}
+html[data-skin="volcano"]{--violet:var(--t-a1,#ff5a1f);--violet-d:var(--t-a1d,#a6330a);--accent2:var(--t-a2,#ffb700);--accent3:var(--t-a3,#ff2e63);--bg:var(--t-bg,#140806);--card:var(--t-card,#231110);--line:var(--t-line,#6b2a18);--s-card2:#2f1815;--s-surface:#2a1512;--s-field:#1a0b09}
+html[data-skin="samurai"] body{font-family:'Shippori Mincho',serif;background-image:radial-gradient(circle at 88% 10%,rgba(230,57,70,.4) 0 70px,transparent 71px),repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.025) 60px 61px);background-size:auto}
+html[data-skin="samurai"] :is(h1,h2,h3,.logo){font-family:'Shippori Mincho',serif}
+html[data-skin="samurai"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border-radius:2px}html[data-skin="samurai"] .card{border-left:4px solid var(--violet)}html[data-skin="samurai"] h1{letter-spacing:.04em}
+html[data-skin="steam"] body{font-family:'Special Elite',monospace;background-image:radial-gradient(circle at 20% 30%,transparent 0 26px,rgba(205,127,50,.13) 27px 30px,transparent 31px),radial-gradient(circle at 75% 70%,transparent 0 40px,rgba(181,166,66,.1) 41px 45px,transparent 46px);background-size:190px 190px,260px 260px}
+html[data-skin="steam"] :is(h1,h2,h3,.logo){font-family:'Special Elite',monospace}
+html[data-skin="steam"] .card{border:3px double var(--line);border-radius:10px}html[data-skin="steam"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border-radius:10px}
+html[data-skin="pixel"] body{font-family:VT323,monospace;background-image:linear-gradient(rgba(255,255,255,.04) 50%,transparent 50%);background-size:100% 4px}
+html[data-skin="pixel"] :is(h1,h2,h3,.logo){font-family:VT323,monospace}
+html[data-skin="pixel"] body{font-size:1.3rem}html[data-skin="pixel"] :is(h1,h2,h3,.btn,.logo,.chip){font-family:'Press Start 2P',monospace;line-height:1.5}html[data-skin="pixel"] h1{font-size:1.6rem}html[data-skin="pixel"] h2{font-size:1.15rem}html[data-skin="pixel"] h3,.btn{font-size:.85rem}
+html[data-skin="pixel"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border-radius:0;border:4px solid #000;box-shadow:4px 4px 0 #000}
+html[data-skin="fantasy"] body{font-family:'EB Garamond',serif;background-image:radial-gradient(40rem 24rem at 50% -8%,rgba(201,162,39,.22),transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 6px);background-size:auto}
+html[data-skin="fantasy"] :is(h1,h2,h3,.logo){font-family:'EB Garamond',serif}
+html[data-skin="fantasy"] body{font-size:1.12rem}html[data-skin="fantasy"] :is(h1,h2,h3,.logo,.btn){font-family:MedievalSharp,serif}html[data-skin="fantasy"] .card{border:3px ridge var(--violet);border-radius:8px}html[data-skin="fantasy"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border-radius:8px}
+html[data-skin="candy"]{color-scheme:light;--ink:#5a2a49;--muted:#9a6a88;--green:#35b878;--green-d:#1f8a55;--green-s:#d9f5e6;--red:#e8505f;--red-d:#b3303e;--red-s:#fde0e3;--blue:#4aa8e8;--blue-s:#dff0fd;--gold:#f2b705;--gold-d:#b88900}
+html[data-skin="candy"] :is(.btn.ghost,.chip,.stat,.icon-btn,.skin){background:#fff;box-shadow:none;border:2px solid var(--line)}
+html[data-skin="candy"] .feedback.ok{color:#11603f}html[data-skin="candy"] .feedback.bad{color:#8f1d2a}html[data-skin="candy"] :is(a:not(.btn),.count-head output,.module div){color:#5a2a49}
+html[data-skin="candy"] .hero h1 em{background:none;color:var(--violet-d);-webkit-text-fill-color:var(--violet-d)}html[data-skin="candy"] .btn:disabled{background:#e4e4e4;color:#808080}
+html[data-skin="candy"] body{font-family:Fredoka,sans-serif;background-image:repeating-linear-gradient(45deg,rgba(255,111,181,.09) 0 14px,transparent 14px 28px);background-size:auto}
+html[data-skin="candy"] :is(h1,h2,h3,.logo){font-family:Fredoka,sans-serif}
+html[data-skin="candy"] :is(.card,.module){border-radius:28px;border:3px dotted var(--line)}html[data-skin="candy"] :is(.btn,.opt,.chip,.field){border-radius:999px}
+html[data-skin="western"]{color-scheme:light;--ink:#3b2412;--muted:#7a5a38;--green:#35b878;--green-d:#1f8a55;--green-s:#d9f5e6;--red:#e8505f;--red-d:#b3303e;--red-s:#fde0e3;--blue:#4aa8e8;--blue-s:#dff0fd;--gold:#f2b705;--gold-d:#b88900}
+html[data-skin="western"] :is(.btn.ghost,.chip,.stat,.icon-btn,.skin){background:#fff;box-shadow:none;border:2px solid var(--line)}
+html[data-skin="western"] .feedback.ok{color:#11603f}html[data-skin="western"] .feedback.bad{color:#8f1d2a}html[data-skin="western"] :is(a:not(.btn),.count-head output,.module div){color:#3b2412}
+html[data-skin="western"] .hero h1 em{background:none;color:var(--violet-d);-webkit-text-fill-color:var(--violet-d)}html[data-skin="western"] .btn:disabled{background:#e4e4e4;color:#808080}
+html[data-skin="western"] body{font-family:'EB Garamond',serif;background-image:radial-gradient(rgba(122,51,21,.1) 1px,transparent 1.5px);background-size:10px 10px}
+html[data-skin="western"] :is(h1,h2,h3,.logo){font-family:'EB Garamond',serif}
+html[data-skin="western"] body{font-size:1.12rem}html[data-skin="western"] :is(h1,h2,h3,.logo,.btn){font-family:Rye,serif}html[data-skin="western"] :is(.card,.btn,.opt,.field,.chip,.module,.feedback,.stat,.icon-btn){border:3px solid #3b2412;border-radius:6px}
+html[data-skin="arctic"]{color-scheme:light;--ink:#12324f;--muted:#56748f;--green:#35b878;--green-d:#1f8a55;--green-s:#d9f5e6;--red:#e8505f;--red-d:#b3303e;--red-s:#fde0e3;--blue:#4aa8e8;--blue-s:#dff0fd;--gold:#f2b705;--gold-d:#b88900}
+html[data-skin="arctic"] :is(.btn.ghost,.chip,.stat,.icon-btn,.skin){background:#fff;box-shadow:none;border:2px solid var(--line)}
+html[data-skin="arctic"] .feedback.ok{color:#11603f}html[data-skin="arctic"] .feedback.bad{color:#8f1d2a}html[data-skin="arctic"] :is(a:not(.btn),.count-head output,.module div){color:#12324f}
+html[data-skin="arctic"] .hero h1 em{background:none;color:var(--violet-d);-webkit-text-fill-color:var(--violet-d)}html[data-skin="arctic"] .btn:disabled{background:#e4e4e4;color:#808080}
+html[data-skin="arctic"] body{font-family:Manrope,sans-serif;background-image:radial-gradient(#fff 2px,transparent 2.5px),linear-gradient(180deg,#d8efff,transparent 45%);background-size:64px 64px,100% 100%}
+html[data-skin="arctic"] :is(h1,h2,h3,.logo){font-family:Manrope,sans-serif}
+html[data-skin="arctic"] :is(.card,.module){border-radius:22px;border:2px solid #fff;box-shadow:0 8px 24px -10px rgba(46,134,222,.35)}
+html[data-skin="sunset"] body{font-family:'Space Grotesk',sans-serif;background-image:radial-gradient(circle at 50% 108%,rgba(255,126,95,.55) 0 170px,transparent 171px),linear-gradient(180deg,#2b1055,#5b2a6e 60%,#a34a6b);background-size:auto}
+html[data-skin="sunset"] :is(h1,h2,h3,.logo){font-family:'Space Grotesk',sans-serif}
+html[data-skin="sunset"] {background-attachment:fixed}html[data-skin="sunset"] :is(.card,.module){border-radius:20px}
+html[data-skin="volcano"] body{font-family:'Bebas Neue',sans-serif;background-image:linear-gradient(0deg,rgba(255,90,31,.35),transparent 30%),repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,90,31,.07) 40px 42px);background-size:auto}
+html[data-skin="volcano"] :is(h1,h2,h3,.logo){font-family:'Bebas Neue',sans-serif}
+html[data-skin="volcano"] body{font-family:Manrope,sans-serif}html[data-skin="volcano"] :is(h1,h2,h3,.logo,.btn){font-family:'Bebas Neue',sans-serif;letter-spacing:.06em}html[data-skin="volcano"] h1{text-transform:uppercase}html[data-skin="volcano"] .card{border-bottom:4px solid var(--violet)}
+html[data-skin="samurai"] .btn.primary,html[data-skin="steam"] .btn.primary,html[data-skin="pixel"] .btn.primary,html[data-skin="fantasy"] .btn.primary,html[data-skin="sunset"] .btn.primary,html[data-skin="volcano"] .btn.primary,html[data-skin="vapor"] .btn.primary,html[data-skin="cyber"] .btn.primary,html[data-skin="chalk"] .btn.primary,html[data-skin="pirate"] .btn.primary,html[data-skin="ocean"] .btn.primary,html[data-skin="egypt"] .btn.primary,html[data-skin="hacker"] .btn.primary,html[data-skin="space"] .btn.primary{color:#0b0b14}
+html[data-skin="samurai"] .btn.primary{color:#fff}
+html[data-skin="steam"] .chip.on,html[data-skin="pixel"] .chip.on,html[data-skin="fantasy"] .chip.on,html[data-skin="sunset"] .chip.on,html[data-skin="volcano"] .chip.on{color:#0b0b14}
+html[data-skin="samurai"] .chip.on,html[data-skin="candy"] .chip.on,html[data-skin="western"] .chip.on,html[data-skin="arctic"] .chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+ /* ---------- Modos de juego ---------- */
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.game-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;background:var(--s-card2,var(--card))}
+.game-card span{font-size:2.2rem;line-height:1}.game-card small{color:var(--muted);line-height:1.3}
+.game-card.infinite{border-color:var(--accent3,#38c8ff)}.game-card.duel{border-color:var(--accent2,#ff6178)}.game-card:hover{transform:translateY(-2px)}
+.rivals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.rival{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-radius:16px;padding:10px 4px;background:none;color:var(--ink);font:inherit;cursor:pointer}.rival span{font-size:2rem}.rival small{color:var(--muted)}
+.duel-board{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.duel-board>div{flex:1;max-width:150px;border:2px solid var(--line);border-radius:16px;padding:8px;text-align:center;overflow:hidden}.duel-board>div.turn{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 18%,transparent)}
+.duel-board small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duel-board b{font-size:1.6rem}.duel-board.final b{font-size:2.4rem}
+.score-big{font-size:5rem;font-weight:900;line-height:1;margin-top:4px;background:linear-gradient(135deg,var(--violet),var(--accent3,#38c8ff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* Adornos y selector */
 .decor{display:flex;justify-content:center;gap:18px;font-size:1.5rem;min-height:0}
 .decor span{animation:none}
@@ -496,6 +615,7 @@ html[data-lite] .btn{border-bottom:3px solid rgba(0,0,0,.25)}
 
 <main id="app" aria-live="polite"></main>
 <div id="modalRoot"></div>
+<div id="shopRoot"></div>
 
 <script>
 "use strict";
@@ -577,7 +697,7 @@ const levelOf = xp => Math.floor(Math.sqrt(Math.max(0, xp) / 50)) + 1;
 const levelStart = level => 50 * (level - 1) * (level - 1);
 const titleOf = level => TITLES[Math.min(TITLES.length - 1, Math.floor((level - 1) / 2))];
 function defaultState() {
-  return { courses: [], folders: [], skin: "original", theme: null, deleted: [], goal: 50, goalDay: null, daily: null, stats: { lessons: 0, perfect: 0, exams: 0 }, answers: { ok: 0, total: 0 }, skip: 0, boost: 0, avatar: "🙂", avatars: ["🙂"], lost: null,
+  return { courses: [], folders: [], skin: "original", theme: null, deleted: [], goal: 50, goalDay: null, daily: null, stats: { lessons: 0, perfect: 0, exams: 0, infinite: 0, duelWins: 0 }, duel: { w: 0, l: 0, d: 0 }, duelDaily: null, answers: { ok: 0, total: 0 }, chest: null, skip: 0, boost: 0, avatar: "🙂", avatars: ["🙂"], lost: null,
     rewardedLevel: 0, xpLog: {}, player: null, unsent: 0, outbox: null, xp: 0, gems: 0, streak: 0, best: 0, lastDay: null, days: [], frozen: [],
     freeze: 0, hint: 0, shield: 0, lives: MAX_LIVES };
 }
@@ -748,11 +868,29 @@ function addXP(amount) {
   state.rewardedLevel = Math.max(level, done);
 }
 
+function toast(message) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status");
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+async function shareText(text) {
+  try {
+    if (navigator.share) await navigator.share({ title: "NEXUS", text, url: /^https?:$/.test(location.protocol) ? location.href : undefined });
+    else { await navigator.clipboard.writeText(text); toast("Copiado: ya puedes pegarlo donde quieras"); }
+  } catch (e) { if (e.name !== "AbortError") toast("No se pudo compartir"); }
+}
+// Los números de la barra superior "saltan" cuando cambian.
+const lastStats = {};
 function renderStats() {
-  $("#streakEl").textContent = currentStreak();
-  $("#xpEl").textContent = state.xp;
-  $("#gemsEl").textContent = state.gems;
-  $("#livesEl").textContent = state.lives;
+  [["streakEl", currentStreak()], ["xpEl", state.xp], ["gemsEl", state.gems], ["livesEl", state.lives]].forEach(([id, value]) => {
+    const el = $("#" + id);
+    el.textContent = value;
+    if (lastStats[id] !== undefined && lastStats[id] !== value) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    lastStats[id] = value;
+  });
   const lives = $(".l-lives");
   if (lives) lives.textContent = state.lives;
 }
@@ -780,6 +918,15 @@ const SKINS = {
   egypt:    { name: "Egipto", icon: "🐫", bg: "#12182f", accent: "#f2c14e", decor: ["🐫", "🏺", "🐈‍⬛"] },
   notebook: { name: "Cuaderno", icon: "📓", bg: "#fbf9f1", accent: "#3b5bdb", decor: ["📓", "🖍️", "📎"], light: true },
   hacker:   { name: "Terminal", icon: "💻", bg: "#000000", accent: "#00ff66", decor: ["💻", "🔐", "🛰️"] },
+  samurai:  { name: "Samurái", icon: "🏯", bg: "#120e0e", accent: "#e63946", decor: ["🏯", "🌸", "⛩️"] },
+  steam:    { name: "Steampunk", icon: "⚙️", bg: "#1c140d", accent: "#cd7f32", decor: ["⚙️", "🎩", "🕰️"] },
+  pixel:    { name: "Píxel", icon: "👾", bg: "#1d2b53", accent: "#ffec27", decor: ["👾", "🍄", "🪙"] },
+  fantasy:  { name: "Fantasía D&D", icon: "🐉", bg: "#181210", accent: "#c9a227", decor: ["🐉", "⚔️", "🎲"] },
+  candy:    { name: "Dulces", icon: "🍭", bg: "#fff0f7", accent: "#ff6fb5", decor: ["🍭", "🍩", "🧁"], light: true },
+  western:  { name: "Salvaje Oeste", icon: "🤠", bg: "#f3e2c0", accent: "#b5532a", decor: ["🤠", "🌵", "🐎"], light: true },
+  arctic:   { name: "Ártico", icon: "🐧", bg: "#eaf6ff", accent: "#2e86de", decor: ["🐧", "❄️", "🧊"], light: true },
+  sunset:   { name: "Atardecer", icon: "🌇", bg: "#1a0f2e", accent: "#ff7e5f", decor: ["🌇", "🌴", "🕊️"] },
+  volcano:  { name: "Volcán", icon: "🌋", bg: "#140806", accent: "#ff5a1f", decor: ["🌋", "🔥", "🪨"] },
   space:    { name: "Galaxia", icon: "🪐", bg: "#03030f", accent: "#a78bfa", decor: ["🪐", "🚀", "☄️"] }
 };
 const currentSkin = () => SKINS[state.skin] || SKINS.original;
@@ -871,7 +1018,13 @@ function tone(freq, start, duration, type, volume) {
   osc.start(t);
   osc.stop(t + duration + 0.05);
 }
+const soundOn = () => storageGet("nexus_sound") !== "0";
+const hapticsOn = () => storageGet("nexus_haptics") !== "0";
 function playSound(kind) {
+  try {
+    if (hapticsOn() && navigator.vibrate) navigator.vibrate(kind === "ok" ? 25 : kind === "bad" ? [70, 40, 70] : [30, 50, 30, 50, 90]);
+  } catch (e) { /* Sin vibración. */ }
+  if (!soundOn()) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
@@ -1366,11 +1519,16 @@ const TEMPLATES = {
   short: '{"type":"short","question":"pregunta abierta que se responda en una o dos frases","answer":"respuesta modelo","explanation":"..."}',
   correct: '{"type":"correct","sentence":"una frase con un solo error de contenido","answer":"la frase ya corregida","explanation":"..."}',
   dictation: '{"type":"dictation","audio":"frase corta de 4 a 10 palabras","explanation":"..."}',
+  scramble: '{"type":"scramble","clue":"definición o pista de la palabra","word":"palabraclave (una sola palabra del tema, de 4 a 12 letras, sin espacios ni guiones)","explanation":"..."}',
+  numeric: '{"type":"numeric","question":"problema o dato del tema con una respuesta numérica (cálculo, fecha, cantidad)","answer":42,"unit":"unidad o cadena vacía","explanation":"..."}',
+  memory: '{"type":"memory","question":"Encuentra las parejas","pairs":[["término 1","definición 1"],["término 2","definición 2"],["término 3","definición 3"]],"explanation":"..."}',
+  spot: '{"type":"spot","sentence":"frase de 8 a 14 palabras con UNA palabra incorrecta","wrong":"la palabra incorrecta, tal como aparece en la frase","fix":"la palabra correcta","explanation":"..."}',
   listen: '{"type":"listen","audio":"una frase corta que se leerá en voz alta","question":"pregunta sobre esa frase","options":["a","b","c","d"],"answer":1,"explanation":"..."}'
 };
 const lengthOf = course => LENGTHS[course.length] || LENGTHS.normal;
 const EXERCISE_RULES = `En "multiple" varía la posición de la correcta ("answer" es el índice desde 0). En "order", "items" va en el orden CORRECTO.
-En "match" los textos son cortos y no se repiten. En "multiselect" hay 2 o 3 correctas. Cada ejercicio tiene una sola solución válida.`;
+En "match" los textos son cortos y no se repiten. En "multiselect" hay 2 o 3 correctas. Cada ejercicio tiene una sola solución válida.
+En "numeric" "answer" es solo un número (punto decimal) y el enunciado no lo revela. En "spot" la palabra incorrecta aparece una sola vez en la frase. En "memory" hay 3 o 4 parejas con textos cortos y distintos.`;
 
 function exerciseTypes(course, index) {
   const count = lengthOf(course).exercises;
@@ -1455,11 +1613,31 @@ function validateExercise(x) {
     need(isText(x.audio));
     return { type: "dictation", audio: x.audio, explanation };
   }
-  if (x.type === "match") {
+  if (x.type === "match" || x.type === "memory") {
     need(Array.isArray(x.pairs) && x.pairs.length >= 3 && x.pairs.every(p => Array.isArray(p) && p.length === 2));
-    const pairs = x.pairs.slice(0, 5).map(p => p.map(String));
+    const pairs = x.pairs.slice(0, x.type === "memory" ? 4 : 5).map(p => p.map(String));
     need([0, 1].every(side => new Set(pairs.map(p => p[side])).size === pairs.length));
-    return { type: "match", question: String(x.question || "Une las parejas"), pairs, explanation };
+    need(x.type === "match" || new Set(pairs.flat()).size === pairs.length * 2);
+    return { type: x.type, question: String(x.question || (x.type === "memory" ? "Encuentra las parejas" : "Une las parejas")), pairs, explanation };
+  }
+  if (x.type === "scramble") {
+    const word = String(x.word || "").trim();
+    need(/^\p{L}{4,14}$/u.test(word) && isText(x.clue || x.question) && new Set(word.toLowerCase()).size > 2);
+    return { type: "scramble", question: String(x.clue || x.question), word, explanation };
+  }
+  if (x.type === "numeric") {
+    const answer = Number(String(x.answer).trim().replace(",", "."));
+    need(isText(x.question) && String(x.answer).trim() !== "" && Number.isFinite(answer));
+    const tolerance = Number(x.tolerance);
+    return { type: "numeric", question: x.question, answer, unit: String(x.unit || "").slice(0, 20), tolerance: Number.isFinite(tolerance) && tolerance >= 0 ? tolerance : null, explanation };
+  }
+  if (x.type === "spot") {
+    need(isText(x.sentence) && isText(x.wrong) && isText(x.fix));
+    const words = x.sentence.trim().split(/\s+/);
+    need(words.length >= 4);
+    const hits = words.map((w, i) => normalize(w) === normalize(x.wrong) ? i : -1).filter(i => i >= 0);
+    need(hits.length === 1);
+    return { type: "spot", sentence: words.join(" "), wrongIndex: hits[0], wrong: words[hits[0]], fix: String(x.fix), explanation };
   }
   if (x.type === "multiselect") {
     need(isText(x.question) && Array.isArray(x.options) && x.options.length >= 3 && Array.isArray(x.answers));
@@ -1652,7 +1830,7 @@ function renderRanking(period = "week") {
     <div class="card" id="board"><p class="muted">Cargando...</p></div>
   `);
   $("#backBtn").onclick = renderHome;
-  $("#avatarBtn").onclick = openShop;
+  $("#avatarBtn").onclick = () => openShop("avatars");
   $$("[data-period]").forEach(b => b.onclick = () => renderRanking(b.dataset.period));
   $("#nickForm").onsubmit = async e => {
     e.preventDefault();
@@ -1688,6 +1866,249 @@ async function loadBoard(period, token) {
   }
 }
 
+/* ===================== Modos de juego: infinito y duelo ===================== */
+// Solo ejercicios que se corrigen al instante (sin IA) para que el ritmo sea ágil.
+const GAME_TYPES = new Set(["multiple", "fill", "order", "truefalse", "match", "multiselect", "classify", "listen", "scramble", "numeric", "memory", "spot"]);
+const gameEligible = ex => GAME_TYPES.has(ex.type) && !(ex.type === "listen" && !window.speechSynthesis);
+const cleanEx = ex => { const copy = Object.assign({}, ex); delete copy.review; return copy; };
+
+function addToPool(pool, seen, list) {
+  shuffle(list).forEach(ex => {
+    const key = questionKey(ex);
+    if (gameEligible(ex) && !seen.has(key)) { seen.add(key); pool.push(cleanEx(ex)); }
+  });
+}
+// Preguntas nuevas: una lección del curso ya desbloqueada, con ejercicios recién generados.
+async function fetchBatch(course) {
+  const open = Array.from({ length: totalLessons(course) }, (_, i) => i).filter(i => isUnlocked(course, i));
+  const index = open.length ? open[Math.floor(Math.random() * open.length)] : 0;
+  const lesson = await requestLesson(course, index);
+  return lesson.exercises || [];
+}
+async function gatherPool(course, need, token) {
+  const pool = [], seen = new Set();
+  addToPool(pool, seen, (course.bank || []).map(q => q.ex));
+  addToPool(pool, seen, Object.values(course.cache || {}).flatMap(l => (l && l.exercises) || []));
+  for (let tries = 0; pool.length < need && tries < 4; tries++) {
+    try { addToPool(pool, seen, await fetchBatch(course)); } catch (e) { console.warn("No se pudo ampliar el banco", e.message); break; }
+    if (token !== viewToken) return { pool, seen };
+  }
+  return { pool: shuffle(pool), seen };
+}
+const gameLoadFail = (course, retry) => showError("No se han podido conseguir preguntas. Prueba a completar alguna lección primero o reinténtalo.", retry, () => renderCourse(course.id));
+
+/* ---- Infinito ---- */
+async function startInfinite(courseId) {
+  const course = state.courses.find(c => c.id === courseId);
+  if (!course) return;
+  const token = ++viewToken;
+  session = null;
+  showLoading("Preparando el modo infinito...", "Reuniendo preguntas del tema");
+  $("#cancelBtn").onclick = () => renderCourse(courseId);
+  const got = await gatherPool(course, 8, token);
+  if (token !== viewToken) return;
+  if (!got.pool || !got.pool.length) return gameLoadFail(course, () => startInfinite(courseId));
+  const run = { course, mode: "infinite", index: 0, lesson: { title: "Modo infinito", exercises: [] }, step: 0, correct: 0, xp: 0, pool: got.pool, seen: got.seen, refilling: false };
+  run.banner = () => `♾️ Racha: <b>${run.correct}</b> · 🏆 Récord: ${Math.max(course.infinite?.best || 0, run.correct)}`;
+  run.nextLabel = ok => ok ? "Siguiente ♾️" : "Ver resultado";
+  run.advance = ok => ok ? infiniteNext() : finishInfinite();
+  session = run;
+  infiniteNext();
+}
+async function infiniteNext() {
+  const run = session;
+  if (run.pool.length < 3 && !run.refilling) {
+    run.refilling = true;
+    fetchBatch(run.course).then(list => { if (session === run) addToPool(run.pool, run.seen, list); })
+      .catch(e => console.warn("Sin más preguntas por ahora", e.message)).finally(() => { run.refilling = false; });
+  }
+  if (!run.pool.length && run.refilling) {
+    showLoading("Buscando más preguntas...", "Generando ejercicios nuevos");
+    $("#cancelBtn").onclick = () => finishInfinite();
+    while (session === run && run.refilling && !run.pool.length) await sleep(400);
+  }
+  if (session !== run) return;
+  if (!run.pool.length) return finishInfinite(true);
+  run.lesson.exercises.push(run.pool.shift());
+  run.step = run.lesson.exercises.length - 1;
+  renderExercise();
+}
+function finishInfinite(ranOut) {
+  const { course, correct } = session;
+  const previous = course.infinite?.best || 0;
+  const record = correct > previous && correct > 0;
+  course.infinite = { best: Math.max(previous, correct), runs: (course.infinite?.runs || 0) + 1 };
+  const xp = Math.min(150, correct * 3), gems = Math.min(25, Math.floor(correct / 3));
+  if (xp) addXP(xp);
+  state.gems += gems;
+  state.stats.infinite = Math.max(state.stats.infinite || 0, correct);
+  claimRewards();
+  save();
+  session = null;
+  syncXP();
+  show(`<div class="state"><div style="font-size:4rem">${record ? "🏆" : "♾️"}</div>
+    <h1>${ranOut ? "¡Te has quedado sin preguntas!" : record ? "¡Nuevo récord!" : "Fin de la racha"}</h1>
+    <div class="score-big">${correct}</div><p class="muted">respuestas seguidas</p>
+    <div class="rewards"><div>${course.infinite.best}<small>Récord</small></div><div>+${xp}<small>XP</small></div><div>💎 +${gems}<small>Gemas</small></div></div>
+    <button class="chip" id="shareBtn">📤 Compartir</button>
+    <div class="row"><button class="btn ghost" id="backBtn">Volver al curso</button><button class="btn primary" id="againBtn">♾️ Otra vez</button></div></div>`);
+  $("#backBtn").onclick = () => renderCourse(course.id);
+  $("#againBtn").onclick = () => startInfinite(course.id);
+  $("#shareBtn").onclick = () => shareText(`♾️ Mi racha en «${course.title}» (NEXUS): ${correct} seguidas. ¿Me superas?`);
+  playSound(record ? "win" : "bad");
+  if (record) confetti();
+}
+
+/* ---- Duelo ---- */
+const RIVALS = {
+  novice: { icon: "🤖", name: "Aprendiz", p: 0.55, gems: 8 },
+  expert: { icon: "🧠", name: "Experto", p: 0.75, gems: 15 },
+  master: { icon: "👑", name: "Maestro", p: 0.9, gems: 25 },
+  friend: { icon: "👥", name: "Un amigo", p: 0, gems: 0 }
+};
+function openDuelSetup(courseId) {
+  openModal(`<h2>⚔️ Duelo</h2><p class="muted">10 preguntas del curso, se turnan una a una: 10 puntos por acierto.</p>
+    <div class="rivals">${Object.entries(RIVALS).map(([id, r]) => `<button class="rival" data-rival="${id}"><span>${r.icon}</span><b>${r.name}</b><small>${id === "friend" ? "Mismo dispositivo" : "Acierta ~" + Math.round(r.p * 100) + " %"}</small></button>`).join("")}</div>
+    <label for="duelMe">Tu nombre</label><input class="field" id="duelMe" maxlength="16" value="${esc(state.player?.nick || "Jugador 1")}">
+    <label for="duelFriend">Nombre del amigo (solo en «Un amigo»)</label><input class="field" id="duelFriend" maxlength="16" value="Jugador 2">
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="mClose">Cancelar</button></div>`);
+  $("#mClose").onclick = closeModal;
+  $$("[data-rival]").forEach(b => b.onclick = () => {
+    const names = [$("#duelMe").value.trim() || "Jugador 1", $("#duelFriend").value.trim() || "Jugador 2"];
+    closeModal();
+    startDuel(courseId, b.dataset.rival, names);
+  });
+}
+async function startDuel(courseId, rivalId, names) {
+  const course = state.courses.find(c => c.id === courseId);
+  if (!course) return;
+  const token = ++viewToken;
+  session = null;
+  showLoading("Preparando el duelo...", "Eligiendo las preguntas");
+  $("#cancelBtn").onclick = () => renderCourse(courseId);
+  const got = await gatherPool(course, 10, token);
+  if (token !== viewToken) return;
+  const rounds = Math.min(10, (got.pool?.length || 0) - ((got.pool?.length || 0) % 2));
+  if (rounds < 4) return gameLoadFail(course, () => startDuel(courseId, rivalId, names));
+  const rival = RIVALS[rivalId];
+  const duel = { rivalId, rival, rounds, names, players: [{ name: names[0], score: 0, right: 0 }, { name: rivalId === "friend" ? names[1] : rival.name, score: 0, right: 0 }] };
+  const run = { course, mode: "duel", index: 0, lesson: { title: "Duelo", exercises: got.pool.slice(0, rounds) }, step: 0, correct: 0, xp: 0, duel };
+  run.banner = () => `Turno de <b>${esc(duel.players[run.step % 2].name)}</b> · pregunta ${run.step + 1} de ${rounds}`;
+  run.nextLabel = () => run.step + 1 >= rounds ? "Ver resultado" : "Continuar";
+  run.onAnswer = ok => { const player = duel.players[run.step % 2]; if (ok) { player.score += 10; player.right++; } };
+  run.advance = () => { run.step++; duelTurn(); };
+  session = run;
+  duelTurn();
+}
+function duelBoard() {
+  const [a, b] = session.duel.players;
+  const turn = session.step % 2;
+  return `<div class="duel-board"><div class="${turn === 0 ? "turn" : ""}"><small>${esc(a.name)}</small><b>${a.score}</b></div><span>⚔️</span><div class="${turn === 1 ? "turn" : ""}"><small>${esc(b.name)}</small><b>${b.score}</b></div></div>`;
+}
+function duelTurn() {
+  const run = session, { duel } = run;
+  if (run.step >= duel.rounds) return finishDuel();
+  const owner = run.step % 2;
+  if (duel.rivalId !== "friend" && owner === 1) return botTurn();
+  if (duel.rivalId === "friend") {
+    show(`<div class="state"><div style="font-size:3.5rem">📱</div><h2>Turno de ${esc(duel.players[owner].name)}</h2>${duelBoard()}
+      <p class="muted">Pasa el dispositivo y pulsa cuando estés listo.</p><button class="btn primary" id="readyBtn">¡Listo!</button></div>`);
+    $("#readyBtn").onclick = () => { if (session === run) renderExercise(); };
+    return;
+  }
+  renderExercise();
+}
+function botTurn() {
+  const run = session, { duel } = run;
+  const ex = run.lesson.exercises[run.step];
+  const label = ex.question || ex.statement || ex.sentence || "Pregunta de audio";
+  show(`<div class="state">${duelBoard()}<div style="font-size:3.5rem">${duel.rival.icon}</div><h2>${duel.rival.name} responde...</h2>
+    <p class="muted" style="overflow-wrap:anywhere">«${esc(label)}»</p><div id="botResult"><div class="spinner" role="status" aria-label="Pensando"></div></div></div>`);
+  setTimeout(() => {
+    if (session !== run) return;
+    const ok = Math.random() < duel.rival.p;
+    if (ok) { duel.players[1].score += 10; duel.players[1].right++; }
+    playSound(ok ? "bad" : "ok");             // Si acierta el rival suena como un aviso.
+    $("#botResult").innerHTML = `<h3>${ok ? "✅ Acierta (+10)" : "❌ Falla"}</h3><button class="btn primary" id="botNext">${run.step + 1 >= duel.rounds ? "Ver resultado" : "Continuar"}</button>`;
+    $("#botNext").onclick = () => { if (session === run) { run.step++; duelTurn(); } };
+    const board = $(".duel-board");
+    if (board) board.outerHTML = duelBoard();
+  }, isLite() ? 400 : 1400);
+}
+function finishDuel() {
+  const { course, duel } = session;
+  const [me, other] = duel.players;
+  const result = me.score > other.score ? "win" : me.score < other.score ? "lose" : "draw";
+  let gems = 0, xp = 0, note = "";
+  if (duel.rivalId !== "friend") {
+    state.duel[result === "win" ? "w" : result === "lose" ? "l" : "d"]++;
+    if (result === "win") state.stats.duelWins = (state.stats.duelWins || 0) + 1;
+    // Para no abusar, solo dan premio los 5 primeros duelos de cada día.
+    const daily = state.duelDaily && state.duelDaily.day === dayString() ? state.duelDaily : (state.duelDaily = { day: dayString(), n: 0 });
+    if (daily.n < 5) {
+      daily.n++;
+      gems = result === "win" ? duel.rival.gems : result === "draw" ? Math.ceil(duel.rival.gems / 3) : 1;
+      xp = result === "win" ? 30 : 10;
+      addXP(xp);
+      state.gems += gems;
+    } else note = "Hoy ya has cobrado 5 duelos: sigue jugando por diversión.";
+  }
+  claimRewards();
+  save();
+  const { rivalId, names } = duel;
+  session = null;
+  syncXP();
+  const winner = result === "win" ? me.name : result === "lose" ? other.name : null;
+  show(`<div class="state"><div style="font-size:4rem">${result === "win" ? "🏆" : result === "lose" ? "😵" : "🤝"}</div>
+    <h1>${winner ? "¡Gana " + esc(winner) + "!" : "¡Empate!"}</h1>
+    <div class="duel-board final"><div><small>${esc(me.name)}</small><b>${me.score}</b></div><span>⚔️</span><div><small>${esc(other.name)}</small><b>${other.score}</b></div></div>
+    ${gems || xp ? `<div class="rewards"><div>+${xp}<small>XP</small></div><div>💎 +${gems}<small>Gemas</small></div></div>` : ""}
+    ${note ? `<p class="muted note">${note}</p>` : ""}
+    <div class="row"><button class="btn ghost" id="backBtn">Volver al curso</button><button class="btn primary" id="againBtn">⚔️ Revancha</button></div></div>`);
+  $("#backBtn").onclick = () => renderCourse(course.id);
+  $("#againBtn").onclick = () => startDuel(course.id, rivalId, names);
+  playSound(result === "lose" ? "bad" : "win");
+  if (result === "win") confetti();
+}
+function gamesCard(course) {
+  return `<div class="card"><h3>🎮 Modos de juego</h3><div class="game-grid">
+    <button class="game-card infinite" id="infBtn"><span>♾️</span><b>Modo infinito</b><small>Preguntas sin parar hasta que falles${course.infinite ? " · Récord: " + course.infinite.best : ""}</small></button>
+    <button class="game-card duel" id="duelBtn"><span>⚔️</span><b>Duelo</b><small>Contra un rival o un amigo · ${state.duel.w}G ${state.duel.l}P</small></button></div></div>`;
+}
+
+/* ===================== Cofre diario ===================== */
+const chestOpened = () => state.chest === dayString();
+function chestCard() {
+  return chestOpened()
+    ? '<div class="card chest-card done"><span>🎁</span><div><b>Cofre diario abierto</b><small class="muted" style="display:block">Vuelve mañana por otro.</small></div></div>'
+    : '<button class="card chest-card ready" id="chestBtn"><span>🎁</span><div><b>¡Tu cofre diario te espera!</b><small style="display:block">Ábrelo: cuanto mayor tu racha, mejor el premio.</small></div></button>';
+}
+function openChest() {
+  if (chestOpened()) return;
+  const streak = currentStreak();
+  const gems = 5 + Math.floor(Math.random() * 11) + Math.min(streak, 10);
+  const roll = Math.random();
+  let extra = "";
+  if (roll < 0.05 && state.shield < SHOP.shield.max) { state.shield++; extra = "🛡️ Un escudo"; }
+  else if (roll < 0.25 && state.hint < SHOP.hint.max) { state.hint++; extra = "💡 Un 50/50"; }
+  state.gems += gems;
+  state.chest = dayString();
+  save();
+  renderStats();
+  openModal(`<div class="chest-open"><div class="chest-ico shaking" id="chestIco">🎁</div><h2 id="chestTitle">Abriendo el cofre...</h2><div id="chestPrize"></div></div>`);
+  setTimeout(() => {
+    if (!$("#chestIco")) return;
+    $("#chestIco").classList.remove("shaking");
+    $("#chestIco").textContent = "✨";
+    $("#chestTitle").textContent = "¡Premio!";
+    $("#chestPrize").innerHTML = `<p class="prize">💎 +${gems} gemas</p>${extra ? `<p class="prize">${extra}</p>` : ""}${streak ? `<p class="muted">Incluye +${Math.min(streak, 10)} por tu racha de ${streak} días 🔥</p>` : ""}
+      <button class="btn primary full" id="mClose" style="margin-top:12px">¡Genial!</button>`;
+    $("#mClose").onclick = () => { closeModal(); renderHome(); };
+    playSound("win");
+    confetti();
+  }, isLite() ? 200 : 1300);
+}
+
 /* ===================== Retos diarios, logros y práctica ===================== */
 const MISSIONS = [
   { id: "lessons", icon: "📘", text: "Completa 2 lecciones", target: 2, gems: 10 },
@@ -1697,6 +2118,8 @@ const MISSIONS = [
 const ACHIEVEMENTS = [
   { icon: "👣", name: "Primer paso", test: s => s.stats.lessons >= 1 },
   { icon: "📚", name: "10 lecciones", test: s => s.stats.lessons >= 10 },
+  { icon: "♾️", name: "Infinito 10", test: s => (s.stats.infinite || 0) >= 10 },
+  { icon: "⚔️", name: "Duelista", test: s => (s.stats.duelWins || 0) >= 1 },
   { icon: "🏅", name: "Primer examen", test: s => s.stats.exams >= 1 },
   { icon: "💯", name: "5 perfectas", test: s => s.stats.perfect >= 5 },
   { icon: "🔥", name: "Racha de 3", test: s => s.best >= 3 },
@@ -1853,12 +2276,21 @@ function renderHome() {
         ${["Inteligencia artificial", "Finanzas personales", "Astronomía", "Historia del arte"].map(t => `<button type="button" class="chip topic-chip">${t}</button>`).join("")}
       </div>
     </form>
-    <button class="btn ghost full" id="goalsBtn" style="margin-top:18px">🎯 Retos, práctica y logros · ${Math.min(state.xpLog[dayString()] || 0, state.goal)}/${state.goal} XP</button>
+    ${chestCard()}
+    <button class="btn ghost full" id="goalsBtn" style="margin-top:12px">🎯 Retos, práctica y logros · ${Math.min(state.xpLog[dayString()] || 0, state.goal)}/${state.goal} XP</button>
     <button class="btn ghost full" id="statsBtn" style="margin-top:12px">📈 Mis estadísticas</button>
     <button class="btn ghost full" id="rankingBtn" style="margin-top:12px">🏆 Clasificación · Nivel ${levelOf(state.xp)}</button>
     <div class="section-head"><h2>Mis cursos</h2><button class="chip" id="newFolder">📁 Nueva carpeta</button></div>
+    ${state.courses.length >= 4 ? '<input class="field" id="courseSearch" type="search" placeholder="🔍 Buscar entre mis cursos" aria-label="Buscar entre mis cursos" style="margin-bottom:12px">' : ""}
+    ${state.courses.length || state.xp ? "" : `<div class="card welcome"><h3>👋 Bienvenido a NEXUS</h3>
+      <ol><li><b>Escribe un tema</b> o sube tus apuntes.</li><li><b>Aprende y practica</b> lección a lección, con ejercicios variados.</li><li><b>Gana XP, racha y gemas</b>, gasta en la tienda y sube en la clasificación.</li></ol></div>`}
     ${courses}
   `);
+  if ($("#courseSearch")) $("#courseSearch").oninput = e => {
+    const q = normalize(e.target.value);
+    $$(".card.course").forEach(card => { card.classList.toggle("hidden", !!q && !normalize(card.textContent).includes(q)); });
+    $$("details.folder").forEach(f => { if (q) f.open = !!f.querySelector(".card.course:not(.hidden)"); });
+  };
 
   const form = $("#courseForm");
   const readDraft = () => {
@@ -1890,6 +2322,7 @@ function renderHome() {
   bindFolders();
   $("#rankingBtn").onclick = () => renderRanking();
   $("#goalsBtn").onclick = renderGoals;
+  if ($("#chestBtn")) $("#chestBtn").onclick = openChest;
   $("#statsBtn").onclick = openStats;
   $$("[data-open]").forEach(b => b.onclick = () => renderCourse(b.dataset.open));
   $$("[data-rename-course]").forEach(b => b.onclick = () => {
@@ -2130,7 +2563,7 @@ async function extendCourse(courseId, count) {
 /* ===================== Repaso de preguntas anteriores ===================== */
 const BANK_LIMIT = 80;
 const REVIEW_COUNT = { short: 1, normal: 2, long: 3 };
-const questionKey = ex => ex.type + "|" + (ex.question || ex.statement || ex.sentence) + "|" + (ex.audio || "") + JSON.stringify(ex.pairs || ex.items || "");
+const questionKey = ex => ex.type + "|" + (ex.question || ex.statement || ex.sentence) + "|" + (ex.audio || "") + (ex.word || "") + JSON.stringify(ex.pairs || ex.items || "");
 
 function remember(course, ex, lessonIndex, ok) {
   const bank = course.bank = course.bank || [];
@@ -2186,6 +2619,7 @@ function renderCourse(courseId) {
   const total = totalLessons(course);
   let index = 0;
   const modules = course.modules.map((m, mi) => {
+    const stars = pct => pct >= 100 ? 3 : pct >= 80 ? 2 : 1;
     const nodes = m.lessons.map(l => {
       const i = index++;
       const done = !!course.completed[i];
@@ -2195,7 +2629,7 @@ function renderCourse(courseId) {
       return `<div class="node-wrap" style="left:${offsets[i % 4]}px">
         <button class="node ${status}" data-lesson="${i}" ${open ? "" : "disabled"}
           aria-label="Lección ${i + 1}: ${esc(l.title)}${partial ? " (completada con fallos)" : done ? " (perfecta)" : open ? "" : " (bloqueada)"}">${partial ? "✔️" : done ? "⭐" : open ? "▶️" : "🔒"}</button>
-        <small class="${open ? "" : "muted"}">${esc(l.title)}</small></div>`;
+        <small class="${open ? "" : "muted"}">${esc(l.title)}</small>${done ? `<span class="stars" aria-label="${stars(lessonScore(course, i))} de 3 estrellas">${"★".repeat(stars(lessonScore(course, i)))}${"☆".repeat(3 - stars(lessonScore(course, i)))}</span>` : ""}</div>`;
     }).join("");
     const passed = examPassed(course, mi);
     const ready = examUnlocked(course, mi);
@@ -2220,6 +2654,7 @@ function renderCourse(courseId) {
       <select class="field" id="courseLength">${lengthOptions(course.length || "normal")}</select>
     </div>
     ${gradeCard(course)}
+    ${gamesCard(course)}
     <div>${modules}</div>
     <div class="card">
       <h3>➕ Seguir avanzando</h3>
@@ -2234,6 +2669,8 @@ function renderCourse(courseId) {
   $("#moreBtn").onclick = () => extendCourse(course.id, Math.min(Number($("#moreCount").value), MAX_COURSE - total));
   $("#backBtn").onclick = renderHome;
   $("#shareBtn").onclick = () => shareCourse(course);
+  $("#infBtn").onclick = () => startInfinite(course.id);
+  $("#duelBtn").onclick = () => openDuelSetup(course.id);
   $("#courseLength").onchange = e => {
     course.length = e.target.value;
     course.cache = {};
@@ -2305,12 +2742,18 @@ function lessonHeader(progress) {
   return `<div class="lesson-top">
     <button class="icon-btn" id="exitBtn" aria-label="Salir de la lección">✕</button>
     <div class="track" role="progressbar" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><i style="width:${progress}%"></i></div>
-    <span class="stat">❤️ <span class="l-lives">${state.lives}</span></span>
-    <span class="stat">⚡ <span class="l-xp">${state.xp}</span></span>
+    ${session?.mode ? `<span class="stat">${session.mode === "infinite" ? "♾️ " + session.correct : "⚔️"}</span>` : `<span class="stat">❤️ <span class="l-lives">${state.lives}</span></span>
+    <span class="stat">⚡ <span class="l-xp">${state.xp}</span></span>`}
   </div>`;
 }
 function bindExit() {
   const courseId = session.course.id;
+  if (session.mode) {
+    const current = session;
+    return void ($("#exitBtn").onclick = () => current.mode === "infinite"
+      ? confirmModal("¿Terminar la racha?", "Se guardará tu puntuación de " + current.correct + ".", "Terminar", () => finishInfinite())
+      : confirmModal("¿Abandonar el duelo?", "Contará como derrota.", "Abandonar", () => { session = null; renderCourse(courseId); }));
+  }
   $("#exitBtn").onclick = () => confirmModal("¿Salir de la lección?", "Esta lección no se marcará como completada.", "Salir", () => renderCourse(courseId));
 }
 
@@ -2547,14 +2990,15 @@ function normalize(s) {
 }
 
 function renderExercise() {
-  if (!session.isExam && !session.isPractice && state.lives <= 0) return noLivesModal(renderExercise, () => renderCourse(session.course.id));
+  if (!session.isExam && !session.isPractice && !session.mode && state.lives <= 0) return noLivesModal(renderExercise, () => renderCourse(session.course.id));
   const { lesson, step } = session;
-  if (step >= lesson.exercises.length) return session.isExam ? finishExam() : session.isPractice ? finishPractice() : finishLesson();
+  if (step >= lesson.exercises.length) return session.mode ? session.advance() : session.isExam ? finishExam() : session.isPractice ? finishPractice() : finishLesson();
   const ex = lesson.exercises[step];
-  const titles = { multiple: "Elige la respuesta correcta", fill: "Rellena el hueco", order: "Ordena la secuencia", truefalse: "¿Verdadero o falso?", match: "Une las parejas", multiselect: "Marca todas las correctas", classify: "Clasifica", listen: "Escucha y responde", short: "Responde con tus palabras", correct: "Encuentra y corrige el error", dictation: "Dictado" };
+  const titles = { multiple: "Elige la respuesta correcta", fill: "Rellena el hueco", order: "Ordena la secuencia", truefalse: "¿Verdadero o falso?", match: "Une las parejas", multiselect: "Marca todas las correctas", classify: "Clasifica", listen: "Escucha y responde", short: "Responde con tus palabras", correct: "Encuentra y corrige el error", dictation: "Dictado", scramble: "Ordena las letras", numeric: "Calcula", memory: "Memoria: encuentra las parejas", spot: "Toca la palabra incorrecta" };
   show(`
-    ${lessonHeader(Math.round(step / lesson.exercises.length * 100))}
-    <p class="muted" style="margin-top:20px">Ejercicio ${step + 1} de ${lesson.exercises.length}${ex.review ? ' <span class="tag">🔁 Repaso</span>' : ""}</p>
+    ${lessonHeader(session.mode === "infinite" ? Math.min(100, session.correct * 4) : Math.round(step / lesson.exercises.length * 100))}
+    ${session.mode === "duel" ? duelBoard() : ""}
+    <p class="muted" style="margin-top:20px">${session.banner ? session.banner() : `Ejercicio ${step + 1} de ${lesson.exercises.length}`}${ex.review ? ' <span class="tag">🔁 Repaso</span>' : ""}</p>
     <h2>${titles[ex.type]}</h2>
     <div id="helpers" class="helpers"></div>
     <div id="exercise"></div>
@@ -2562,12 +3006,14 @@ function renderExercise() {
   `);
   bindExit();
   const box = $("#exercise");
-  ({ multiple: drawMultiple, fill: drawFill, order: drawOrder, truefalse: drawTrueFalse, match: drawMatch, multiselect: drawMultiSelect, classify: drawClassify, listen: drawListen, short: drawWritten, correct: drawWritten, dictation: drawDictation })[ex.type](box, ex);
+  ({ multiple: drawMultiple, fill: drawFill, order: drawOrder, truefalse: drawTrueFalse, match: drawMatch, multiselect: drawMultiSelect, classify: drawClassify, listen: drawListen, short: drawWritten, correct: drawWritten, dictation: drawDictation, scramble: drawScramble, numeric: drawNumeric, memory: drawMemory, spot: drawSpot })[ex.type](box, ex);
+  box.insertAdjacentHTML("afterend", '<p class="muted note kbd-hint">⌨️ Atajos: 1-9 elegir · Intro comprobar/continuar · Retroceso deshacer · Mayús+S saltar · ? ver todos</p>');
   drawHelpers(box, ex);
 }
 
 function drawHelpers(box, ex) {
   const bar = $("#helpers");
+  if (session.mode) { bar.innerHTML = `<span class="chip">${session.mode === "infinite" ? "♾️ Un fallo y se acaba" : "⚔️ Duelo: sin comodines"}</span>`; return; }
   if (session.isExam) { bar.innerHTML = '<span class="chip">📝 Examen: sin comodines</span>'; return; }
   if (session.isPractice) { bar.innerHTML = '<span class="chip">🎯 Práctica: no gasta vidas</span>'; return; }
   const current = session;
@@ -2579,7 +3025,7 @@ function drawHelpers(box, ex) {
     const hint = $("#hintBtn");
     if (hint) hint.onclick = () => {
       if ($("#feedback").innerHTML) return;
-      if (!state.hint) return openShop();
+      if (!state.hint) return openShop("gear");
       state.hint--;
       current.hinted = current.step;
       save();
@@ -2588,7 +3034,7 @@ function drawHelpers(box, ex) {
     };
     $("#jumpBtn").onclick = () => {
       if ($("#feedback").innerHTML) return;
-      if (!state.skip) return openShop();
+      if (!state.skip) return openShop("gear");
       // La última pregunta no se puede saltar si no queda ninguna respondida.
       if (current.lesson.exercises.length < 2) return;
       state.skip--;
@@ -2597,7 +3043,7 @@ function drawHelpers(box, ex) {
     };
     $("#shieldBtn").onclick = () => {
       if ($("#feedback").innerHTML) return;
-      if (!state.shield) return openShop();
+      if (!state.shield) return openShop("gear");
       state.shield--;
       current.shield = true;
       save();
@@ -2709,7 +3155,7 @@ function drawOrder(box, ex) {
 function drawMatch(box, ex) {
   const left = shuffle(ex.pairs.map((p, id) => ({ text: p[0], id })));
   const right = shuffle(ex.pairs.map((p, id) => ({ text: p[1], id })));
-  const column = (items, side) => items.map(it => `<button class="opt" data-side="${side}" data-id="${it.id}">${esc(it.text)}</button>`).join("");
+  const column = (items, side) => items.map((it, i) => `<button class="opt" data-side="${side}" data-id="${it.id}"><span class="muted kbd-key">${side === "l" ? i + 1 : "ABCDE"[i]}</span> ${esc(it.text)}</button>`).join("");
   box.innerHTML = `<p class="sentence">${esc(ex.question)}</p>
     <p class="muted">Toca un elemento de cada columna. Un fallo cuesta una vida al terminar.</p>
     <div class="match"><div>${column(left, "l")}</div><div>${column(right, "r")}</div></div>`;
@@ -2893,6 +3339,93 @@ function sameSentence(a, b) {
   return row[y.length] <= Math.floor(y.length / 20);
 }
 
+function drawScramble(box, ex) {
+  const letters = [...ex.word].map((text, id) => ({ text, id }));
+  let pool = shuffle(letters);
+  if (pool.map(t => t.text).join("") === ex.word) pool = pool.reverse();
+  const chosen = [];
+  let locked = false;
+  box.innerHTML = `<p class="sentence">${esc(ex.question)}</p>
+    <p class="muted">Forma la palabra de ${letters.length} letras. Puedes escribirla con el teclado.</p>
+    <div class="answer-zone tiles" id="zone"></div><div class="bank tiles" id="pool"></div>
+    <button class="btn full" id="checkBtn" style="margin-top:16px" disabled>Comprobar</button>`;
+  const check = $("#checkBtn", box);
+  function paint() {
+    $("#zone", box).innerHTML = chosen.map((t, i) => `<button class="opt tile" data-remove="${i}">${esc(t.text.toUpperCase())}</button>`).join("");
+    $("#pool", box).innerHTML = pool.filter(t => !chosen.includes(t)).map(t => `<button class="opt tile" data-add="${t.id}">${esc(t.text.toUpperCase())}</button>`).join("");
+    check.disabled = chosen.length !== letters.length;
+    $$("[data-add]", box).forEach(b => b.onclick = () => { if (!locked) { chosen.push(pool.find(t => t.id === Number(b.dataset.add))); paint(); } });
+    $$("[data-remove]", box).forEach(b => b.onclick = () => { if (!locked) { chosen.splice(Number(b.dataset.remove), 1); paint(); } });
+  }
+  check.onclick = () => {
+    locked = true;
+    const ok = normalize(chosen.map(t => t.text).join("")) === normalize(ex.word);
+    $$("#zone .opt", box).forEach(b => { b.disabled = true; b.classList.add(ok ? "ok" : "bad"); });
+    check.classList.add("hidden");
+    resolve(ok, ex.explanation, ex.word);
+  };
+  paint();
+}
+
+function drawNumeric(box, ex) {
+  box.innerHTML = `<p class="sentence">${esc(ex.question)}</p>
+    <div class="row" style="align-items:center"><input class="field" id="numInput" inputmode="decimal" autocomplete="off" placeholder="Escribe un número" aria-label="Tu respuesta numérica">${ex.unit ? `<b>${esc(ex.unit)}</b>` : ""}</div>
+    <button class="btn full" id="checkBtn" style="margin-top:16px" disabled>Comprobar</button>`;
+  const input = $("#numInput", box), check = $("#checkBtn", box);
+  const parse = v => { const t = v.trim().replace(/\s/g, "").replace(",", "."); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(t) ? Number(t) : NaN; };
+  input.oninput = () => { check.disabled = !Number.isFinite(parse(input.value)); };
+  input.onkeydown = e => { if (e.key === "Enter" && !check.disabled) { e.preventDefault(); check.click(); } };
+  check.onclick = () => {
+    const value = parse(input.value);
+    const tol = ex.tolerance !== null && ex.tolerance !== undefined ? ex.tolerance : Number.isInteger(ex.answer) ? 0 : Math.max(Math.abs(ex.answer) * 0.01, 0.01);
+    input.disabled = true;
+    check.classList.add("hidden");
+    resolve(Math.abs(value - ex.answer) <= tol + 1e-9, ex.explanation, ex.answer.toLocaleString("es") + (ex.unit ? " " + ex.unit : ""));
+  };
+  input.focus();
+}
+
+function drawMemory(box, ex) {
+  const cards = shuffle(ex.pairs.flatMap((p, id) => [{ text: p[0], id }, { text: p[1], id }]));
+  box.innerHTML = `<p class="sentence">${esc(ex.question)}</p>
+    <p class="muted">Gira dos cartas cada vez. Tolerancia: ${ex.pairs.length - 1} fallos como máximo. <b id="memFails">Fallos: 0</b></p>
+    <div class="memory">${cards.map((c, i) => `<button class="opt mem" data-i="${i}" aria-label="Carta ${i + 1}"><span class="back">❓</span><span class="front hidden">${esc(c.text)}</span></button>`).join("")}</div>`;
+  let open = [], found = 0, fails = 0, busy = false;
+  const flip = (btn, up) => { $(".back", btn).classList.toggle("hidden", up); $(".front", btn).classList.toggle("hidden", !up); btn.classList.toggle("sel", up); };
+  $$(".mem", box).forEach(btn => btn.onclick = () => {
+    if (busy || btn.disabled || open.includes(btn)) return;
+    flip(btn, true);
+    open.push(btn);
+    if (open.length < 2) return;
+    const [a, b] = open;
+    open = [];
+    if (cards[a.dataset.i].id === cards[b.dataset.i].id) {
+      [a, b].forEach(x => { x.disabled = true; x.classList.remove("sel"); x.classList.add("ok"); });
+      if (++found === ex.pairs.length) resolve(fails < ex.pairs.length, ex.explanation, ex.pairs.map(p => p[0] + " → " + p[1]).join(" · "));
+      else playSound("ok");
+    } else {
+      fails++;
+      $("#memFails", box).textContent = "Fallos: " + fails;
+      busy = true;
+      playSound("bad");
+      setTimeout(() => { flip(a, false); flip(b, false); busy = false; }, 900);
+    }
+  });
+}
+
+function drawSpot(box, ex) {
+  const words = ex.sentence.split(" ");
+  box.innerHTML = `<p class="muted">Una de estas palabras es incorrecta. Tócala.</p>
+    <div class="words">${words.map((w, i) => `<button class="opt word" data-i="${i}">${esc(w)}</button>`).join("")}</div>`;
+  $$(".word", box).forEach(b => b.onclick = () => {
+    const ok = Number(b.dataset.i) === ex.wrongIndex;
+    $$(".word", box).forEach(x => { x.disabled = true; });
+    b.classList.add(ok ? "ok" : "bad");
+    if (!ok) $$(".word", box)[ex.wrongIndex].classList.add("ok");
+    resolve(ok, ex.explanation, "«" + ex.wrong.replace(/[.,;:!?]+$/, "") + "» → «" + ex.fix + "»");
+  });
+}
+
 function drawDictation(box, ex) {
   box.innerHTML = `<p class="sentence">Escucha y escribe la frase.</p>
     <div class="row"><button class="btn blue" id="playBtn">🔊 Reproducir</button><button class="btn ghost" id="skipBtn">No puedo escuchar</button></div>
@@ -2925,8 +3458,8 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
   if (ok) state.answers.ok++;
   if (ok) {
     session.correct++;
-    if (!exam) { const points = session.isPractice ? 5 : 10; session.xp += points; addXP(points); }
-  } else if (!exam && !session.isPractice) {
+    if (!exam && !session.mode) { const points = session.isPractice ? 5 : 10; session.xp += points; addXP(points); }
+  } else if (!exam && !session.isPractice && !session.mode) {
     if (session.shield) { shielded = true; session.shield = false; }
     else state.lives = Math.max(0, state.lives - 1);
   }
@@ -2935,19 +3468,20 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
   else if (!ok) remember(session.course, answered, moduleStart(session.course, session.module + 1) - 1, ok);
   save();
   renderStats();
-  $(".l-xp").textContent = state.xp;
+  if ($(".l-xp")) $(".l-xp").textContent = state.xp;
+  session.onAnswer?.(ok);
   session.repaintHelpers?.();
   playSound(ok ? "ok" : "bad");
   const last = session.step === session.lesson.exercises.length - 1;
   $("#feedback").innerHTML = `<div class="feedback ${ok ? "ok" : "bad"}">
-    <h3>${ok ? "✅ ¡Correcto!" + (exam ? "" : session.isPractice ? " +5 XP" : " +10 XP") : "❌ No es correcto"}</h3>
+    <h3>${ok ? "✅ ¡Correcto!" + (exam || session.mode ? "" : session.isPractice ? " +5 XP" : " +10 XP") : "❌ No es correcto"}</h3>
     ${shielded ? "<p>🛡️ Tu escudo ha evitado perder una vida.</p>" : ""}
     ${ok ? "" : `<p><b>${esc(correctLabel)}</b> ${esc(correctText)}</p>`}
     <p>${esc(explanation)}</p>
-    <button class="btn full ${ok ? "" : "red"}" id="nextBtn" style="margin-top:14px">${last ? (exam ? "Ver resultado" : (session.isPractice ? "Terminar práctica" : "Terminar lección")) : "Continuar"}</button>
+    <button class="btn full ${ok ? "" : "red"}" id="nextBtn" style="margin-top:14px">${session.nextLabel ? session.nextLabel(ok) : last ? (exam ? "Ver resultado" : (session.isPractice ? "Terminar práctica" : "Terminar lección")) : "Continuar"}</button>
   </div>`;
   const current = session;
-  $("#nextBtn").onclick = () => { current.step++; renderExercise(); };
+  $("#nextBtn").onclick = () => { if (current.advance) return current.advance(ok); current.step++; renderExercise(); };
   $("#nextBtn").focus({ preventScroll: true });
   $("#feedback").scrollIntoView?.({ behavior: "smooth", block: "nearest" });
 }
@@ -2987,20 +3521,32 @@ function finishLesson() {
   const m = moduleOf(course, index);
   const examNext = !examPassed(course, m) && examUnlocked(course, m);
   const hasNext = index < totalLessons(course) - 1 && isUnlocked(course, index + 1);
+  const rating = correct === lesson.exercises.length ? 3 : correct / lesson.exercises.length >= 0.8 ? 2 : 1;
   show(`<div class="state">
-    <div style="font-size:4rem">🏆</div>
+    <div class="big-stars" aria-label="${rating} de 3 estrellas">${[1, 2, 3].map(n => `<span class="${n <= rating ? "on" : ""}" style="animation-delay:${n * 0.25}s">★</span>`).join("")}</div>
     <h1>¡Lección completada!</h1>
     <p class="muted">${esc(lesson.title)}</p>
     <div class="rewards">
-      <div>+${earned}<small>${doubled ? "XP dobles" : "XP ganados"}</small></div>
+      <div>+<span data-count="${earned}">${earned}</span><small>${doubled ? "XP dobles" : "XP ganados"}</small></div>
       <div>💎 +${gems}<small>Gemas</small></div>
       <div>🔥 ${currentStreak()}<small>Racha</small></div>
     </div>
     <p>${perfect ? "⭐ ¡Lección perfecta!" : "🔵 Completada con fallos."}</p>
     <p>${correct}/${lesson.exercises.length} aciertos · ❤️ Tus vidas se han recargado.</p>
+    <button class="chip" id="shareBtn">📤 Compartir</button>
     <div class="row"><button class="btn ghost" id="pathBtn">Ver el camino</button>
     ${examNext ? '<button class="btn primary" id="examBtn">📝 Hacer el examen</button>' : hasNext ? '<button class="btn" id="nextLessonBtn">Siguiente lección →</button>' : ""}</div>
   </div>`);
+  $("#shareBtn").onclick = () => shareText(`🏆 Acabo de completar «${lesson.title}» en NEXUS con ${correct}/${lesson.exercises.length} aciertos · 🔥 racha de ${currentStreak()} días`);
+  if (!isLite()) {                       // Los XP suben contando.
+    const counter = $("[data-count]"), target = Number(counter.dataset.count), start = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - start) / 900);
+      counter.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1 && counter.isConnected) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
   $("#pathBtn").onclick = () => renderCourse(course.id);
   if (examNext) $("#examBtn").onclick = () => openExam(course.id, m);
   else if (hasNext) $("#nextLessonBtn").onclick = () => openLesson(course.id, index + 1);
@@ -3050,11 +3596,36 @@ function noLivesModal(onRefill, onLeave) {
   $("#mLeave").onclick = () => { closeModal(); onLeave(); };
 }
 
+
+/* ===================== Tienda ===================== */
+let shopTab = "supplies";
+const SHOP_TABS = {
+  supplies: { icon: "🍎", name: "Provisiones", items: ["lives", "freeze", "boost"] },
+  gear: { icon: "🎒", name: "Comodines", items: ["hint", "shield", "skip"] },
+  avatars: { icon: "🎭", name: "Disfraces" }
+};
+const SHOPKEEPER = "🧙‍♂️";
+const SAYS = {
+  hello: ["¡Bienvenido a mi tienda! Mira con calma, viajero.", "Pasa, pasa. Todo está recién traído de otras eras.", "¿Buscas ayuda para tu aventura de estudio?"],
+  thanks: ["¡Excelente elección!", "Un placer hacer negocios contigo.", "Eso te vendrá de maravilla.", "¡Trato hecho!"],
+  poor: ["Mmm… te faltan gemas. Estudia un poco y vuelve.", "Sin gemas no hay trato. Las lecciones perfectas dan más.", "Aún no te llega. ¡Los exámenes pagan bien!"],
+  full: ["Ya vas bien cargado, no necesitas más de esto.", "Tu bolsa está llena. ¡Guarda las gemas!"],
+  nolives: ["¡Te has quedado sin vidas! Una recarga te vendrá bien.", "Sin vidas no se estudia… ¿te preparo una recarga?"],
+  gift: ["¡Ay, sin vidas! Esta va por la casa.", "No puedo dejarte así. Toma, invita la casa."],
+  level: ["Ese disfraz es para estudiantes de más nivel. ¡Sigue sumando XP!"],
+  worn: ["¡Te sienta genial!", "Un cambio de imagen siempre viene bien."]
+};
+const keeperSays = kind => SAYS[kind][Math.floor(Math.random() * SAYS[kind].length)];
+function closeShop() {
+  $("#shopRoot").innerHTML = "";
+  document.body.classList.remove("in-shop");
+}
 function buy(id) {
   const item = SHOP[id];
   const full = id === "lives" ? state.lives >= MAX_LIVES : state[id] >= item.max;
   const emergency = id === "lives" && state.lives === 0 && state.gems < item.price;
-  if (full || (state.gems < item.price && !emergency)) return;
+  if (full) return "full";
+  if (state.gems < item.price && !emergency) return "poor";
   if (!emergency) state.gems -= item.price;
   if (id === "lives") state.lives = MAX_LIVES;
   else state[id]++;
@@ -3062,45 +3633,65 @@ function buy(id) {
   renderStats();
   session?.repaintHelpers?.();
   playSound("ok");
+  return emergency ? "gift" : "thanks";
 }
 
-function openShop() {
+function openShop(tab, say) {
   if (session?.isExam) return openModal(`<h2>Tienda cerrada</h2><p class="muted">No está disponible durante un examen.</p>
     <div class="row"><button class="btn ghost" id="mClose">Volver al examen</button></div>`), void ($("#mClose").onclick = closeModal);
-  const items = Object.entries(SHOP).map(([id, item]) => {
+  if (typeof tab === "string") shopTab = tab;
+  if (!say) say = state.lives === 0 ? (state.gems < SHOP.lives.price ? "gift" : "nolives") : state.gems < 10 ? "poor" : "hello";
+  if (!$("#shopRoot .shop")) closeModal();
+  const product = id => {
+    const item = SHOP[id];
     const full = id === "lives" ? state.lives >= MAX_LIVES : state[id] >= item.max;
     const emergency = id === "lives" && state.lives === 0 && state.gems < item.price;
-    const owned = id === "lives" ? state.lives + "/" + MAX_LIVES : "Tienes " + state[id];
-    return `<div class="item"><span class="ico">${item.icon}</span>
-      <div><b>${item.name}</b><small>${item.text} · ${owned}</small></div>
-      <button class="btn blue" data-buy="${id}" ${!emergency && (full || state.gems < item.price) ? "disabled" : ""}>${full ? "Lleno" : emergency ? "Gratis" : "💎 " + item.price}</button></div>`;
-  }).join("");
-  const level = levelOf(state.xp);
-  const lost = repairable();
-  const avatars = AVATARS.map(a => {
-    const has = state.avatars.includes(a.icon);
-    const locked = !has && level < a.level;
-    const label = state.avatar === a.icon ? "En uso" : has ? "Usar" : locked ? "Nivel " + a.level : "💎 " + a.price;
-    return `<button class="avatar ${state.avatar === a.icon ? "on" : ""}" data-avatar="${a.icon}" ${locked || (!has && state.gems < a.price) ? "disabled" : ""}>
-      <span>${a.icon}</span><small>${label}</small></button>`;
-  }).join("");
-  openModal(`<h2>🛒 Tienda · 💎 ${state.gems}</h2>
-    <p class="muted">Ganas gemas con lecciones (10, y 5 más sin fallos), exámenes (30), cada 7 días de racha (50) y al subir de nivel (20).</p>
-    ${lost ? `<div class="item"><span class="ico">🔧</span><div><b>Reparar racha</b><small>Recupera tus ${lost} días perdidos. Solo durante 2 días.</small></div>
-      <button class="btn blue" id="repairBtn" ${state.gems < REPAIR_PRICE ? "disabled" : ""}>💎 ${REPAIR_PRICE}</button></div>` : ""}
-    ${items}
-    <h3 style="margin-top:18px">Avatares</h3>
-    <p class="muted note">Salen en la clasificación. Sube de nivel con XP para desbloquear más.</p>
-    <div class="avatars">${avatars}</div>
-    <div class="row"><button class="btn ghost" id="mClose">Cerrar</button></div>`);
+    const stock = id === "lives" ? "❤️".repeat(state.lives) + "🖤".repeat(MAX_LIVES - state.lives) : "En tu mochila: " + state[id] + (item.max ? " / " + item.max : "");
+    const label = full ? "Lleno" : emergency ? "Gratis" : item.price;
+    return `<article class="product ${full ? "sold" : ""}"><div class="prod-ico">${item.icon}</div><h4>${item.name}</h4><p>${item.text}</p>
+      <div class="stock">${stock}</div>
+      <button class="price ${!full && !emergency && state.gems < item.price ? "poor" : ""}" data-buy="${id}" ${full ? "aria-disabled=true" : ""}>${full || emergency ? "" : "💎 "}${label}</button></article>`;
+  };
+  let shelf = "";
+  if (shopTab === "avatars") {
+    const level = levelOf(state.xp);
+    shelf = `<p class="shop-note">Tu disfraz sale en la clasificación. Sube de nivel con XP para desbloquear más.</p><div class="costumes">${AVATARS.map(a => {
+      const has = state.avatars.includes(a.icon);
+      const locked = !has && level < a.level;
+      const label = state.avatar === a.icon ? "En uso" : has ? "Usar" : locked ? "🔒 Nivel " + a.level : "💎 " + a.price;
+      return `<button class="product costume ${state.avatar === a.icon ? "wearing" : ""} ${locked ? "sold" : ""}" data-avatar="${a.icon}"><div class="prod-ico">${a.icon}</div><span class="price ${!has && !locked && state.gems < a.price ? "poor" : ""}">${label}</span></button>`;
+    }).join("")}</div>`;
+  } else {
+    const lost = shopTab === "supplies" ? repairable() : 0;
+    shelf = `<div class="goods">${lost ? `<article class="product special"><div class="prod-ico">🔧</div><h4>Reparar racha</h4><p>Recupera tus ${lost} días perdidos. Solo durante 2 días.</p>
+      <div class="stock">Oferta especial</div><button class="price ${state.gems < REPAIR_PRICE ? "poor" : ""}" id="repairBtn">💎 ${REPAIR_PRICE}</button></article>` : ""}
+      ${SHOP_TABS[shopTab].items.map(product).join("")}</div>`;
+  }
+  $("#shopRoot").innerHTML = `<div class="shop" role="dialog" aria-modal="true" aria-label="Tienda">
+    <div class="awning"><span class="sign">🏮 EL BAZAR DE NEXUS 🏮</span></div>
+    <button class="shop-close" id="shopClose" aria-label="Salir de la tienda">✕ Salir</button>
+    <div class="keeper"><div class="keeper-pic" aria-hidden="true">${SHOPKEEPER}</div><div class="bubble" role="status">${esc(SAYS[say] ? keeperSays(say) : say)}</div></div>
+    <nav class="shop-tabs" role="tablist">${Object.entries(SHOP_TABS).map(([id, t]) => `<button role="tab" aria-selected="${id === shopTab}" class="${id === shopTab ? "on" : ""}" data-tab="${id}">${t.icon} ${t.name}</button>`).join("")}</nav>
+    <div class="shelf">${shelf}</div>
+    <div class="shop-counter"><span class="purse">💎 <b>${state.gems}</b> gemas</span><small>Lecciones: 10 (+5 perfectas) · Exámenes: 30 · Racha de 7 días: 50 · Nivel nuevo: 20</small></div></div>`;
+  document.body.classList.add("in-shop");
+  $("#shopClose").onclick = closeShop;
+  $$("[data-tab]").forEach(b => b.onclick = () => openShop(b.dataset.tab, "hello"));
+  $$("[data-buy]").forEach(b => b.onclick = () => openShop(undefined, buy(b.dataset.buy)));
   const repair = $("#repairBtn");
-  if (repair) repair.onclick = () => { repairStreak(); openShop(); };
+  if (repair) repair.onclick = () => {
+    if (state.gems < REPAIR_PRICE) return openShop(undefined, "poor");
+    repairStreak();
+    openShop(undefined, "thanks");
+  };
   $$("[data-avatar]").forEach(b => b.onclick = () => {
-    chooseAvatar(b.dataset.avatar);
-    openShop();
+    const item = AVATARS.find(a => a.icon === b.dataset.avatar);
+    const has = state.avatars.includes(item.icon);
+    if (!has && levelOf(state.xp) < item.level) return openShop(undefined, "level");
+    if (!has && state.gems < item.price) return openShop(undefined, "poor");
+    chooseAvatar(item.icon);
+    openShop(undefined, has ? "worn" : "thanks");
   });
-  $("#mClose").onclick = closeModal;
-  $$("[data-buy]").forEach(b => b.onclick = () => { buy(b.dataset.buy); openShop(); });
 }
 
 function repairable() {
@@ -3153,7 +3744,7 @@ function openStreak() {
     <p>Mejor racha: <b>${state.best}</b> · Protectores: <b>🧊 ${state.freeze}</b></p>
     <div class="row"><button class="btn ghost" id="mClose">Cerrar</button><button class="btn blue" id="mShop">Ir a la tienda</button></div>`);
   $("#mClose").onclick = closeModal;
-  $("#mShop").onclick = openShop;
+  $("#mShop").onclick = () => openShop();
 }
 
 /* ===================== Estadísticas ===================== */
@@ -3172,6 +3763,7 @@ function openStats() {
       ${box(state.xp.toLocaleString("es"), "XP total")}${box("Nivel " + levelOf(state.xp), titleOf(levelOf(state.xp)))}
       ${box("🔥 " + currentStreak(), "Racha actual")}${box("🏆 " + state.best, "Mejor racha")}
       ${box(lessonsDone, "Lecciones hechas")}${box(gold, "Lecciones perfectas")}
+      ${box(state.stats.infinite || 0, "Récord infinito ♾️")}${box((state.duel.w || 0) + " – " + (state.duel.l || 0), "Duelos ganados – perdidos")}
       ${box(accuracy, "Aciertos totales")}${box((state.days || []).length, "Días estudiados")}
     </div>
     <h3 style="margin-top:18px">XP de los últimos 14 días</h3>
@@ -3214,8 +3806,10 @@ function mergeProgress(data) {
   state.courses = state.courses.filter(c => !gone.has(c.id));
   state.folders = state.folders.filter(f => !gone.has(f.id));
   ["ok", "total"].forEach(k => { state.answers[k] = Math.max(state.answers[k] || 0, Number(data.answers?.[k]) || 0); });
-  ["lessons", "perfect", "exams"].forEach(k => { state.stats[k] = Math.max(state.stats[k] || 0, Number(data.stats?.[k]) || 0); });
+  ["lessons", "perfect", "exams", "infinite", "duelWins"].forEach(k => { state.stats[k] = Math.max(state.stats[k] || 0, Number(data.stats?.[k]) || 0); });
   if (data.goalDay === dayString()) state.goalDay = data.goalDay;
+  if (data.chest === dayString()) state.chest = data.chest;
+  ["w", "l", "d"].forEach(k => { state.duel[k] = Math.max(state.duel[k] || 0, Number(data.duel?.[k]) || 0); });
   if (data.daily?.day === dayString()) {
     const mine = todayDaily();
     ["lessons", "perfect", "practice"].forEach(k => { mine[k] = Math.max(mine[k], Number(data.daily[k]) || 0); });
@@ -3235,6 +3829,7 @@ function mergeProgress(data) {
         if (!mine.completed[i] || value === 2) mine.completed[i] = value;
       });
       mine.exams = Object.assign({}, mine.exams, c.exams);
+      if (c.infinite) mine.infinite = { best: Math.max(mine.infinite?.best || 0, c.infinite.best || 0), runs: Math.max(mine.infinite?.runs || 0, c.infinite.runs || 0) };
       mine.scores = Object.assign({}, c.scores, mine.scores);
       Object.keys(c.scores || {}).forEach(i => { if (c.scores[i] > (mine.scores[i] || 0)) mine.scores[i] = c.scores[i]; });
       if (c.modules.length > mine.modules.length) mine.modules = c.modules;
@@ -3324,6 +3919,8 @@ function openSettings() {
     <h2>⚙️ Configuración</h2>
     ${skinSection()}
     ${colorSection()}
+    <label style="font-weight:700;display:flex;gap:10px;align-items:center"><input type="checkbox" id="soundToggle" ${soundOn() ? "checked" : ""}> 🔊 Sonidos</label>
+    <label style="font-weight:700;display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" id="hapticToggle" ${hapticsOn() ? "checked" : ""}> 📳 Vibración (móvil)</label>
     <label style="font-weight:700;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="liteToggle" ${isLite() ? "checked" : ""} style="margin-top:4px"><span>⚡ Modo ahorro (dispositivos lentos)<small class="muted" style="display:block;font-weight:500">Sin animaciones, sombras, fuentes extra ni confeti; las imágenes y diagramas se cargan solo si los pides.</small></span></label>
     <p class="muted">NEXUS funciona sin claves. Los temas que escribes se envían a servicios gratuitos de IA de terceros: no incluyas datos personales.</p>
     <button class="btn ghost full" id="testBtn">🩺 Probar conexión con las IAs</button>
@@ -3348,6 +3945,8 @@ function openSettings() {
       <button class="btn ghost" id="mReset">Borrar progreso</button>
     </div>`);
   $("#testBtn").onclick = testServices;
+  $("#soundToggle").onchange = e => { storageSet("nexus_sound", e.target.checked ? "1" : "0"); if (e.target.checked) playSound("ok"); };
+  $("#hapticToggle").onchange = e => { storageSet("nexus_haptics", e.target.checked ? "1" : "0"); if (e.target.checked) playSound("ok"); };
   $("#liteToggle").onchange = e => { storageSet("nexus_lite", e.target.checked ? "1" : "0"); location.reload(); };
   if ($("#puterResume")) $("#puterResume").onclick = () => { storageRemove(PUTER_OFF); openSettings(); };
   bindColorPicker();
@@ -3391,24 +3990,59 @@ $("#homeBtn").onclick = () => {
   else renderHome();
 };
 $("#settingsBtn").onclick = openSettings;
-$("#gemsBtn").onclick = openShop;
-$("#livesBtn").onclick = openShop;
+$("#gemsBtn").onclick = () => openShop();
+$("#livesBtn").onclick = () => openShop();
 $("#streakBtn").onclick = openStreak;
 // La racha se actualiza al volver a la pestaña o al cambiar de día.
 document.addEventListener("visibilitychange", () => { if (!document.hidden) renderStats(); });
 setInterval(renderStats, 60000);
+const SHORTCUTS = [
+  ["1 – 9", "Elegir una opción (en parejas: números a la izquierda, letras a la derecha)"], ["V / F", "Verdadero / Falso"],
+  ["Intro o Espacio", "Comprobar y continuar"], ["Retroceso", "Quitar el último elemento colocado"],
+  ["Letras", "En «Ordena las letras», escribe la palabra"], ["R", "Repetir el audio"],
+  ["Mayús + S / H / E", "Saltar · 50/50 · Escudo"], ["Esc", "Salir de la lección o cerrar ventanas"], ["?", "Ver estos atajos"]
+];
+function openShortcuts() {
+  openModal(`<h2>⌨️ Atajos de teclado</h2>${SHORTCUTS.map(([k, t]) => `<div class="item"><b style="min-width:110px">${k}</b><small>${t}</small></div>`).join("")}
+    <div class="row"><button class="btn ghost" id="mClose">Cerrar</button></div>`);
+  $("#mClose").onclick = closeModal;
+}
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && $("#mClose")) return closeModal();
-  if (e.ctrlKey || e.metaKey || e.altKey || !session || $("#modalRoot .overlay")) return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-  // Atajos en los ejercicios: 1-9 elige una opción; Intro comprueba y continúa.
-  if (/^[1-9]$/.test(e.key) && !$("#nextBtn")) {
-    const option = $$(".options .opt, .bank .opt")[Number(e.key) - 1];
-    if (option && !option.disabled) { e.preventDefault(); option.click(); }
-  } else if (e.key === "Enter") {
-    const button = $("#nextBtn") || $("#checkBtn:not(:disabled)");
-    if (button && document.activeElement !== button) { e.preventDefault(); button.click(); }
+  if (e.key === "Escape") {
+    if ($("#shopRoot .shop")) return closeShop();
+    if ($("#mClose")) return closeModal();
+    if (session && $("#exitBtn")) return $("#exitBtn").click();
   }
+  if (e.ctrlKey || e.metaKey || e.altKey || $("#modalRoot .overlay") || $("#shopRoot .shop")) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const key = e.key, lower = key.toLowerCase();
+  if (key === "?" && session) return openShortcuts();
+  if (!session) return;
+  const click = el => { if (el && !el.disabled) { e.preventDefault(); el.click(); return true; } return false; };
+  const ex = session.lesson?.exercises?.[session.step];
+  if ($("#startBtn") && (key === "Enter" || key === " ")) return void click($("#startBtn"));      // Teoría: empezar a practicar.
+  if (!ex || !$("#exercise")) return;
+  if ($("#nextBtn")) return void ((key === "Enter" || key === " ") && click($("#nextBtn")));
+  if (key === "Enter") return void click($("#checkBtn:not(:disabled)"));
+  if (key === "Backspace") return void click($$("#zone .opt").pop());
+  if (key === "S" || key === "H" || key === "E") return void click($({ S: "#jumpBtn", H: "#hintBtn", E: "#shieldBtn" }[key]));
+  if (lower === "r" && $("#playBtn")) return void click($("#playBtn"));
+  if (ex.type === "scramble") {
+    if (key.length === 1) click($$("#pool .opt").find(b => normalize(b.textContent) === normalize(key)));
+    return;
+  }
+  if (ex.type === "truefalse" && (lower === "v" || lower === "f")) return void click($(`.opt[data-v="${lower === "v"}"]`));
+  const n = /^[1-9]$/.test(key) ? Number(key) - 1 : -1;
+  if (ex.type === "match") {
+    const left = $$('.opt[data-side="l"]');
+    const right = $$('.opt[data-side="r"]');
+    const letter = "abcde".indexOf(lower);
+    return void (n >= 0 ? click(left[n]) : letter >= 0 ? click(right[letter]) : 0);
+  }
+  if (n < 0) return;
+  const pool = ex.type === "order" ? $$("#pool .opt") : ex.type === "memory" ? $$(".mem") : ex.type === "spot" ? $$(".word")
+    : ex.type === "classify" ? [] : $$(".options .opt, .bank .opt");
+  click(pool[n]);
 });
 window.addEventListener("pagehide", stopSpeech);
 window.addEventListener("storage", e => { if (e.key === STORE_KEY) { state = loadState(); attachMaterials(); session = null; applySkin(); renderHome(); } });
