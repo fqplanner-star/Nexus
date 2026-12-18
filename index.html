@@ -598,6 +598,48 @@ html[data-skin="samurai"] .chip.on,html[data-skin="candy"] .chip.on,html[data-sk
 .skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .skin{border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);padding:10px 6px;font-weight:800}
 .skin.on{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 22%,transparent)}
+
+/* ---------- Inicio estilo app ---------- */
+.hero{padding:6px 0 2px}.hero .orbit{width:120px;margin-bottom:0}.hero h1{font-size:1.6rem;margin:4px 0}.hero p{display:none}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s;min-width:0}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--violet)}.tile:active{transform:scale(.95)}
+.tile span{font-size:2rem;line-height:1.1;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--c,var(--violet)) 18%,transparent)}
+.tile b{font-size:.78rem}.tile em{font-style:normal;font-size:.72rem;color:var(--muted,#888)}
+.t-goals{--c:#ff7a45}.t-shop{--c:#2ee6a6}.t-rank{--c:#ffca55}.t-stats{--c:#38c8ff}
+.newc{margin:0 0 6px}.newc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet-d,var(--violet)));box-shadow:0 6px 18px color-mix(in srgb,var(--violet) 35%,transparent)}
+.newc>summary::-webkit-details-marker{display:none}.newc>summary span{font-size:1.4rem;line-height:1}.newc[open]>summary{margin-bottom:10px}
+.section-head{margin-top:18px}.section-head h2{font-size:1.2rem;margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0}
+@media(min-width:560px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.cgrid .card.course{flex-direction:column;align-items:stretch;text-align:center;gap:6px;padding:14px 10px 10px;margin:0;position:relative;min-width:0}
+.cgrid .course .emoji{width:64px;height:64px;font-size:2.3rem;margin:0 auto;border-radius:50%;background:conic-gradient(var(--gold,#ffca55) calc(var(--p)*1%),color-mix(in srgb,var(--violet) 14%,transparent) 0);position:relative}
+.cgrid .course .emoji::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card);z-index:0}
+.cgrid .course .emoji{isolation:isolate}
+.cgrid .course .emoji{font-size:0}.cgrid .course .emoji::before{content:attr(data-e);font-size:2rem;position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.cgrid .course .open{text-align:center;flex:none}.cgrid .course .open strong{font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cgrid .course .open .muted{font-size:.74rem}
+.cgrid .course-tools{flex-direction:row;justify-content:center;gap:2px;opacity:.85}.cgrid .course-tools .icon-btn{min-width:30px;height:30px;font-size:.85rem;padding:0}
+.chest-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;width:58px;height:58px;border-radius:50%;border:3px solid var(--gold,#ffca55);background:var(--card);font-size:1.9rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:bob 2.2s ease-in-out infinite;display:grid;place-items:center;padding:0}
+.chest-fab i{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ff4d4d;border:2px solid var(--card)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.chest-fab{animation:none}}
+
+.endless-opt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:2px dashed var(--line);border-radius:14px;cursor:pointer}
+.endless-opt input{width:20px;height:20px;margin-top:2px;flex:none}.endless-opt small{display:block;color:var(--muted,#888);font-weight:400}
+.next-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet-d,var(--violet)));box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
+.next-fab:active{transform:translateX(-50%) scale(.95)}
+.node.pulse{animation:npulse .9s ease 2}@keyframes npulse{50%{transform:scale(1.25);box-shadow:0 0 0 14px color-mix(in srgb,var(--violet) 30%,transparent)}}
+
+.k-node{position:relative;outline:4px solid var(--k);outline-offset:3px}
+.k-node::after{content:attr(data-ic);position:absolute;right:-8px;bottom:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;background:var(--k);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.node-wrap{--k:#7c5cff}
+.kind-tag,.kind-pill,.kind-legend span{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;color:var(--k);background:color-mix(in srgb,var(--k) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--k) 55%,transparent)}
+.kind-tag{margin-top:5px}.kind-pill{margin:2px 0 8px;font-size:.8rem}
+.kind-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+@media print{header,.no-print,.chest-fab,.next-fab,#shopRoot,#modalRoot,.toast{display:none!important}html,body{background:#fff!important;color:#000!important}.note-card{break-inside:avoid;box-shadow:none!important;border:1px solid #bbb!important;background:#fff!important;color:#000!important}.note-card *{color:#000!important}main{padding:0!important}}
+.resume{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:12px 16px;border-radius:20px;border:2px solid var(--green,#2ee6a6);background:color-mix(in srgb,var(--green,#2ee6a6) 14%,var(--card));color:var(--ink);font:inherit;cursor:pointer}
+.resume span{font-size:1.8rem}.resume small{display:block;color:var(--muted,#888);font-weight:600}.resume b{font-size:1.05rem}.resume:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -793,7 +835,7 @@ let backupDay = null;
 function save() {
   persistMaterials();
   if (storageSet(STORE_KEY, JSON.stringify(state, matReplacer))) {
-    if (backupDay !== dayString() && storageSet(STORE_KEY + "_copia", JSON.stringify(state, (k, v) => k === "cache" || k === "material" ? undefined : v))) backupDay = dayString();
+    if (backupDay !== dayString() && storageSet(STORE_KEY + "_copia", JSON.stringify(state, (k, v) => k === "cache" || k === "material" || k === "apuntes" ? undefined : v))) backupDay = dayString();
     return;
   }
   storageRemove(STORE_KEY + "_copia");
@@ -1092,12 +1134,32 @@ const OVH = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
 const FREE_SERVICES = [
   { name: "LLM7", base: LLM7, models: ["codestral-latest", "gpt-oss:20b", "mistral-Nemo-Instruct-2407"], token: "unused", discover: true },
   { name: "OVHcloud A", base: OVH, models: ["gpt-oss-120b"] },
-  { name: "Pollinations", url: "https://text.pollinations.ai/openai", models: ["openai", "openai-fast"] },
+  { name: "Pollinations", url: "https://text.pollinations.ai/openai", models: ["openai-fast", "openai"] },
+  { name: "Pollinations B", url: "https://text.pollinations.ai/openai", models: ["mistral", "gpt-oss-20b", "llama"] },
   { name: "OVHcloud B", base: OVH, models: ["Meta-Llama-3_3-70B-Instruct"] },
   { name: "OVHcloud C", base: OVH, models: ["Qwen3.5-397B-A17B"] },
   { name: "OVHcloud D", base: OVH, models: ["Qwen3.8-27B"] },
   { name: "OVHcloud E", base: OVH, models: ["gpt-oss-20b"] }
 ];
+// Claves gratuitas opcionales: cada servicio tiene un plan sin coste. Cada modelo es una vía independiente.
+const KEYED = [
+  { id: "groq", name: "Groq", base: "https://api.groq.com/openai/v1", models: ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "llama-3.1-8b-instant"], link: "https://console.groq.com/keys" },
+  { id: "cerebras", name: "Cerebras", base: "https://api.cerebras.ai/v1", models: ["gpt-oss-120b", "llama3.1-8b"], link: "https://cloud.cerebras.ai" },
+  { id: "openrouter", name: "OpenRouter", base: "https://openrouter.ai/api/v1", models: ["openai/gpt-oss-20b:free", "meta-llama/llama-3.3-70b-instruct:free", "google/gemma-3-27b-it:free"], link: "https://openrouter.ai/keys" },
+  { id: "mistral", name: "Mistral", base: "https://api.mistral.ai/v1", models: ["mistral-small-latest", "open-mistral-nemo"], link: "https://console.mistral.ai/api-keys" }
+];
+const keyedKey = id => "nexus_key_" + id;
+const keyedCache = {};
+function keyedServices() {
+  return KEYED.flatMap(k => {
+    const token = storageGet(keyedKey(k.id));
+    if (!token) return [];
+    return k.models.map((model, i) => {
+      const id = k.id + i + token;
+      return keyedCache[id] = keyedCache[id] || { name: k.name + " " + (i + 1), base: k.base, models: [model], token, only: true };
+    });
+  });
+}
 const SYSTEM = "Respondes únicamente con un objeto JSON válido, sin texto adicional ni bloques de código.";
 const cooldown = {};
 
@@ -1146,7 +1208,7 @@ async function discoverModels(service, signal) {
 async function callService(service, prompt, signal) {
   await discoverModels(service, signal);
   // Cada modelo se prueba con la clave genérica y, si la rechazan, sin ninguna.
-  const variants = service.models.flatMap(model => service.token ? [{ model, token: service.token }, { model }] : [{ model }]);
+  const variants = service.models.flatMap(model => service.token ? (service.only ? [{ model, token: service.token }] : [{ model, token: service.token }, { model }]) : [{ model }]);
   const { model, token } = variants[(service.current || 0) % variants.length];
   try {
     // Petición mínima: los parámetros extra provocan errores 400 en algunos servicios.
@@ -1206,6 +1268,7 @@ function providers() {
   const key = storageGet(API_KEY_KEY);
   if (storageGet(PUTER_KEY) && !puterPausedUntil()) list.push({ name: "Puter", call: prompt => callPuter(prompt) });
   if (key) list.push({ name: "Gemini", call: (prompt, signal) => callGemini(FALLBACK_MODEL, key, prompt, signal) });
+  keyedServices().forEach(s => list.push({ name: s.name, call: (prompt, signal) => callService(s, prompt, signal) }));
   FREE_SERVICES.forEach(s => list.push({ name: s.name, call: (prompt, signal) => callService(s, prompt, signal) }));
   // Los que acaban de fallar pasan al final de la cola.
   return list;
@@ -1469,7 +1532,8 @@ Nivel: ${level}. Escribe TODOS los textos en el idioma ${LANGS[lang]} (${lang}).
 El curso tiene exactamente ${total} lecciones repartidas en ${sizes.length} módulo(s), con este número de lecciones por módulo y en este orden: ${sizes.join(", ")}. Progresión lógica y sin repeticiones.
 Responde SOLO con JSON con esta forma:
 {"title":"título breve del curso","emoji":"un emoji","description":"una frase",
-"modules":[{"title":"...","lessons":[{"title":"título corto","objective":"qué aprenderá el alumno"${notes ? ',"from":1' : ""}}]}]}`;
+"modules":[{"title":"...","lessons":[{"title":"título corto","objective":"qué aprenderá el alumno","kind":"${KIND_LIST}"${notes ? ',"from":1' : ""}}]}]}
+${KIND_RULE}`;
 }
 
 function validateCourse(d, total, parts = 0) {
@@ -1484,10 +1548,16 @@ function validateCourse(d, total, parts = 0) {
       title: String(d.modules[i]?.title || group[0].module || d.title),
       lessons: group.map(({ lesson }) => {
         need(lesson && isText(lesson.title));
-        return { title: lesson.title, objective: String(lesson.objective || "") };
+        const kind = String(lesson.kind || "").toLowerCase().trim();
+        return { title: lesson.title, objective: String(lesson.objective || ""), kind: KINDS[kind] ? kind : "" };
       })
     };
   });
+  // Si la IA no ha indicado tipos, se reparte uno por defecto: un repaso cada 5 lecciones.
+  if (!modules.some(m => m.lessons.some(l => l.kind))) {
+    let n = 0;
+    modules.forEach(m => m.lessons.forEach(l => { l.kind = n++ % 5 === 4 ? "repaso" : "aprendizaje"; }));
+  } else modules.forEach(m => m.lessons.forEach(l => { l.kind = l.kind || "aprendizaje"; }));
   if (parts) {
     // Se garantiza que las lecciones cubren, en orden, todas las partes del documento.
     const lessons = modules.flatMap(m => m.lessons);
@@ -1507,6 +1577,22 @@ function validateCourse(d, total, parts = 0) {
 
 const moduleStart = (course, m) => course.modules.slice(0, m).reduce((n, x) => n + x.lessons.length, 0);
 const moduleOf = (course, index) => course.modules.findIndex((x, m) => index < moduleStart(course, m) + x.lessons.length);
+
+/* Tipos de lección: color, icono y cómo cambian el contenido. */
+const KINDS = {
+  aprendizaje: { icon: "📖", label: "Aprendizaje", color: "#7c5cff", hint: "Explica conceptos nuevos paso a paso con ejemplos claros." },
+  gramatica: { icon: "✏️", label: "Gramática", color: "#ff7a45", hint: "Centrada en reglas y estructuras: explica la regla, da ejemplos contrastados y errores típicos.", types: ["fill", "correct", "fill", "multiple", "order", "spot"] },
+  vocabulario: { icon: "🔤", label: "Vocabulario", color: "#1fc98e", hint: "Centrada en palabras y expresiones nuevas agrupadas por tema, con ejemplos de uso.", types: ["match", "memory", "scramble", "multiple", "fill", "listen"] },
+  audio: { icon: "🎧", label: "Audio", color: "#ff4fa3", hint: "Lección para ESCUCHAR: frases cortas y naturales que se leerán en voz alta; la teoría es breve y práctica.", types: ["listen", "dictation", "listen", "fill", "multiple", "dictation"] },
+  cultura: { icon: "📜", label: "Cultura y literatura", color: "#d4a017", hint: "Contexto cultural, historia, autores, textos o costumbres relacionados con el tema." },
+  practica: { icon: "🎯", label: "Práctica", color: "#38c8ff", hint: "Casi sin teoría nueva: aplica lo aprendido en situaciones y casos.", types: ["fill", "order", "classify", "multiple", "truefalse", "numeric"] },
+  repaso: { icon: "🔁", label: "Repaso", color: "#00b8c4", hint: "Resumen breve y repaso de los conceptos clave de las lecciones anteriores, sin teoría nueva.", types: ["multiple", "truefalse", "fill", "multiselect", "classify", "multiple"] },
+  reto: { icon: "🔥", label: "Reto", color: "#ff4d4d", hint: "Más difícil que el resto: casos complejos, matices y trampas sutiles que integran varias ideas.", types: ["multiple", "numeric", "spot", "multiselect", "classify", "correct"] }
+};
+const KIND_LIST = Object.keys(KINDS).join("|");
+const kindOf = (course, i) => { const k = course.modules && allLessons(course)[i]?.kind; return KINDS[k] ? k : "aprendizaje"; };
+const kindPill = k => `<span class="kind-pill" style="--k:${KINDS[k].color}">${KINDS[k].icon} ${KINDS[k].label}</span>`;
+const KIND_RULE = `Cada lección lleva "kind", su tipo: ${Object.entries(KINDS).map(([k, v]) => k + " (" + v.label + ")").join(", ")}. Elige el más adecuado al tema y VARÍA los tipos: en idiomas combina vocabulario, gramática, audio y cultura; en otros temas combina aprendizaje, práctica y reto; pon un "repaso" cada 4 o 5 lecciones (nunca el primero) y no repitas el mismo tipo más de dos veces seguidas.`;
 
 const TEMPLATES = {
   multiple: '{"type":"multiple","question":"...","options":["a","b","c","d"],"answer":0,"explanation":"..."}',
@@ -1532,6 +1618,11 @@ En "numeric" "answer" es solo un número (punto decimal) y el enunciado no lo re
 
 function exerciseTypes(course, index) {
   const count = lengthOf(course).exercises;
+  const preferred = KINDS[kindOf(course, index)].types;
+  if (preferred) {
+    const pool = preferred.filter(t => TEMPLATES[t]);
+    return [...Array.from({ length: count - 1 }, (_, i) => pool[(i + index) % pool.length]), "short"];
+  }
   // La pregunta escrita sale siempre; el resto de tipos va rotando entre lecciones.
   const others = Object.keys(TEMPLATES).filter(t => t !== "short");
   if (count <= others.length) return [...Array.from({ length: count - 1 }, (_, i) => others[(index * (count - 1) + i) % others.length]), "short"];
@@ -1547,6 +1638,7 @@ function lessonPrompt(course, index) {
   return `Eres un profesor excelente. Genera una lección de microaprendizaje (unos ${size.minutes} minutos de lectura).
 Curso: ${course.title} (petición del alumno: ${course.topic}). Nivel: ${course.level}.${course.material ? materialBlock(rangeMaterial(course, [lesson], LESSON_MATERIAL, lesson.title + " " + lesson.objective, index / totalLessons(course))) : ""}
 Módulo: ${course.modules[m].title}. Lección ${index + 1} de ${totalLessons(course)}: ${lesson.title}. Objetivo: ${lesson.objective}.
+Tipo de lección: ${KINDS[kindOf(course, index)].label}. ${KINDS[kindOf(course, index)].hint}
 Lecciones anteriores (no repitas su teoría): ${previous || "ninguna"}.
 Dificultad creciente: es la lección ${index + 1} de ${totalLessons(course)}; debe exigir más que las anteriores.${course.modules[m].round ? ` Pertenece a la ampliación ${course.modules[m].round}: plantea aplicaciones, comparaciones, casos prácticos y distractores sutiles.` : ""}
 ${previous ? "Al menos un ejercicio debe repasar un concepto de las lecciones anteriores." : ""}
@@ -1700,6 +1792,8 @@ let session = null;  // Lección en curso.
 
 function show(html) {
   stopSpeech();
+  $("#nextFab")?.remove();
+  viewCourseId = null;
   app.innerHTML = '<div class="view">' + html + "</div>";
   window.scrollTo(0, 0);
   renderStats();
@@ -1942,6 +2036,7 @@ function finishInfinite(ranOut) {
   if (xp) addXP(xp);
   state.gems += gems;
   state.stats.infinite = Math.max(state.stats.infinite || 0, correct);
+  todayDaily().infinite = Math.max(todayDaily().infinite, correct);
   claimRewards();
   save();
   session = null;
@@ -2040,6 +2135,7 @@ function finishDuel() {
   const [me, other] = duel.players;
   const result = me.score > other.score ? "win" : me.score < other.score ? "lose" : "draw";
   let gems = 0, xp = 0, note = "";
+  todayDaily().duel++;
   if (duel.rivalId !== "friend") {
     state.duel[result === "win" ? "w" : result === "lose" ? "l" : "d"]++;
     if (result === "win") state.stats.duelWins = (state.stats.duelWins || 0) + 1;
@@ -2079,9 +2175,7 @@ function gamesCard(course) {
 /* ===================== Cofre diario ===================== */
 const chestOpened = () => state.chest === dayString();
 function chestCard() {
-  return chestOpened()
-    ? '<div class="card chest-card done"><span>🎁</span><div><b>Cofre diario abierto</b><small class="muted" style="display:block">Vuelve mañana por otro.</small></div></div>'
-    : '<button class="card chest-card ready" id="chestBtn"><span>🎁</span><div><b>¡Tu cofre diario te espera!</b><small style="display:block">Ábrelo: cuanto mayor tu racha, mejor el premio.</small></div></button>';
+  return chestOpened() ? "" : '<button class="chest-fab" id="chestBtn" aria-label="Abrir regalo diario" title="Regalo diario">🎁<i></i></button>';
 }
 function openChest() {
   if (chestOpened()) return;
@@ -2110,10 +2204,16 @@ function openChest() {
 }
 
 /* ===================== Retos diarios, logros y práctica ===================== */
+// Cada misión mide un contador del día (daily) o los XP de hoy. Cada día salen 4: siempre "lecciones" y 3 al azar de las posibles.
 const MISSIONS = [
-  { id: "lessons", icon: "📘", text: "Completa 2 lecciones", target: 2, gems: 10 },
-  { id: "perfect", icon: "⭐", text: "Haz 1 lección perfecta", target: 1, gems: 15 },
-  { id: "practice", icon: "🎯", text: "Haz 1 práctica de errores", target: 1, gems: 10 }
+  { id: "lessons", icon: "📘", text: "Completa 2 lecciones distintas", target: 2, gems: 10, value: d => d.lessons },
+  { id: "perfect", icon: "⭐", text: "Haz 1 lección perfecta", target: 1, gems: 15, value: d => d.perfect },
+  { id: "xp", icon: "⚡", text: "Gana 60 XP", target: 60, gems: 10, value: () => state.xpLog[dayString()] || 0 },
+  { id: "answers", icon: "✅", text: "Acierta 25 preguntas", target: 25, gems: 10, value: d => d.correct },
+  { id: "infinite", icon: "♾️", text: "Llega a 5 aciertos seguidos en el modo infinito", target: 5, gems: 12, value: d => d.infinite, needs: () => state.courses.length > 0 },
+  { id: "duel", icon: "⚔️", text: "Juega 1 duelo", target: 1, gems: 10, value: d => d.duel, needs: () => state.courses.length > 0 },
+  { id: "exam", icon: "📝", text: "Aprueba un examen", target: 1, gems: 20, value: d => d.exam, needs: () => state.courses.some(c => c.modules.some((_, m) => !examPassed(c, m) && examUnlocked(c, m))) },
+  { id: "practice", icon: "🎯", text: "Haz 1 práctica de errores", target: 1, gems: 10, value: d => d.practice, needs: () => state.courses.some(c => wrongQuestions(c).length) }
 ];
 const ACHIEVEMENTS = [
   { icon: "👣", name: "Primer paso", test: s => s.stats.lessons >= 1 },
@@ -2128,21 +2228,53 @@ const ACHIEVEMENTS = [
   { icon: "⚡", name: "500 XP", test: s => s.xp >= 500 },
   { icon: "🧠", name: "2000 XP", test: s => s.xp >= 2000 }
 ];
-const GOAL_GEMS = 10;
+// El premio del objetivo diario crece con la dificultad, para que bajarlo no sea una trampa.
+const goalGems = goal => goal >= 200 ? 40 : goal >= 100 ? 20 : goal >= 50 ? 10 : 5;
+const dayHash = str => Array.from(str).reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 function todayDaily() {
-  if (!state.daily || state.daily.day !== dayString()) state.daily = { day: dayString(), lessons: 0, perfect: 0, practice: 0, claimed: [] };
-  return state.daily;
+  const day = dayString();
+  if (!state.daily || state.daily.day !== day) state.daily = { day };
+  const d = state.daily;
+  // Se rellenan los contadores que falten (datos de versiones anteriores) para que nunca sean NaN.
+  ["lessons", "perfect", "practice", "correct", "infinite", "duel", "exam"].forEach(k => { d[k] = Number(d[k]) || 0; });
+  if (!Array.isArray(d.claimed)) d.claimed = [];
+  if (!Array.isArray(d.done)) d.done = [];
+  if (!Array.isArray(d.ids) || !d.ids.length) {
+    // Misiones del día: siempre posibles y estables durante todo el día.
+    const pool = MISSIONS.filter(m => m.id !== "lessons" && (!m.needs || m.needs()));
+    let seed = dayHash(day), picked = [];
+    while (picked.length < 3 && pool.length) { seed = (seed * 1103515245 + 12345) >>> 0; picked.push(pool.splice(seed % pool.length, 1)[0].id); }
+    d.ids = ["lessons", ...picked];
+  }
+  return d;
+}
+const todayMissions = () => todayDaily().ids.map(id => MISSIONS.find(m => m.id === id)).filter(Boolean);
+// Anota una lección (única por día) para las misiones.
+function countLesson(courseId, index, perfect) {
+  const d = todayDaily();
+  const key = courseId + ":" + index;
+  if (d.done.includes(key)) return;
+  d.done.push(key);
+  d.lessons++;
+  if (perfect) d.perfect++;
 }
 // Entrega las recompensas de las misiones y del objetivo que se acaben de cumplir.
 function claimRewards() {
   const daily = todayDaily();
-  MISSIONS.forEach(m => {
-    if (daily[m.id] >= m.target && !daily.claimed.includes(m.id)) { daily.claimed.push(m.id); state.gems += m.gems; }
+  todayMissions().forEach(m => {
+    if (m.value(daily) >= m.target && !daily.claimed.includes(m.id)) {
+      daily.claimed.push(m.id);
+      state.gems += m.gems;
+      toast(`${m.icon} ¡Misión cumplida! +${m.gems} 💎`);
+    }
   });
+  const reward = goalGems(state.goal);
   if ((state.xpLog[dayString()] || 0) >= state.goal && state.goalDay !== dayString()) {
     state.goalDay = dayString();
-    state.gems += GOAL_GEMS;
+    state.gems += reward;
+    toast(`⚡ ¡Objetivo diario cumplido! +${reward} 💎`);
   }
+  renderStats();
 }
 function renderGoals() {
   viewToken++;
@@ -2157,10 +2289,14 @@ function renderGoals() {
   const mistakes = state.courses.filter(c => wrongQuestions(c).length);
   show(`<button class="btn ghost" id="backBtn">← Inicio</button>
     <h2 style="margin-top:20px">🎯 Retos de hoy</h2>
-    ${row("⚡", "Objetivo diario de XP", xp, state.goal, GOAL_GEMS, state.goalDay === dayString())}
+    ${row("⚡", "Objetivo diario de XP", xp, state.goal, goalGems(state.goal), state.goalDay === dayString())}
     <label for="goalSelect">Mi objetivo diario</label>
-    <select class="field" id="goalSelect">${[[20, "Tranquilo"], [50, "Normal"], [100, "Intenso"], [200, "Brutal"]].map(([v, n]) => `<option value="${v}" ${v === state.goal ? "selected" : ""}>${n} · ${v} XP</option>`).join("")}</select>
-    ${MISSIONS.map(m => row(m.icon, m.text, daily[m.id], m.target, m.gems, daily.claimed.includes(m.id))).join("")}
+    <select class="field" id="goalSelect">${[[20, "Tranquilo"], [50, "Normal"], [100, "Intenso"], [200, "Brutal"]].map(([v, n]) => `<option value="${v}" ${v === state.goal ? "selected" : ""}>${n} · ${v} XP · 💎 ${goalGems(v)}</option>`).join("")}</select>
+    <h3 style="margin:16px 0 0">Misiones de hoy · ${daily.claimed.length}/${daily.ids.length}</h3>
+    ${todayMissions().map(m => row(m.icon, m.text, m.value(daily), m.target, m.gems, daily.claimed.includes(m.id))).join("")}
+    <h2 style="margin-top:28px">🧠 Repaso rápido</h2>
+    <p class="muted">${REVIEW_SIZE} preguntas de todos tus cursos, empezando por las que más fallas. Sin vidas y sin conexión.</p>
+    <button class="btn primary full" id="reviewBtn" ${reviewPool().length < 3 ? "disabled" : ""}>🧠 Empezar repaso · ${reviewPool().length} preguntas guardadas</button>
     <h2 style="margin-top:28px">💪 Practicar errores</h2>
     <p class="muted">Repasa lo que has fallado. No gasta vidas y recuperas una al terminar.</p>
     ${mistakes.map(c => `<button class="btn ghost full" data-practice="${esc(c.id)}" style="margin-top:10px">${esc(c.emoji)} ${esc(c.title)} (${wrongQuestions(c).length})</button>`).join("") || '<p class="muted">No tienes errores pendientes.</p>'}
@@ -2169,8 +2305,22 @@ function renderGoals() {
   $("#backBtn").onclick = renderHome;
   $("#goalSelect").onchange = e => { state.goal = Number(e.target.value); save(); renderGoals(); };
   $$("[data-practice]").forEach(b => b.onclick = () => startPractice(b.dataset.practice));
+  $("#reviewBtn").onclick = startReview;
 }
 
+/* Repaso rápido: preguntas ya vistas de todos los cursos, las más flojas primero. No usa IA ni vidas. */
+const REVIEW_SIZE = 10;
+function reviewPool() {
+  return state.courses.flatMap(c => (c.bank || []).filter(q => gameEligible(q.ex)).map(q => ({ q, c })));
+}
+function startReview() {
+  const picked = shuffle(reviewPool()).sort((a, b) => (b.q.wrong - a.q.wrong) || (a.q.seen - b.q.seen)).slice(0, REVIEW_SIZE);
+  if (picked.length < 3) return toast("Aún no tienes suficientes preguntas. Completa alguna lección primero.");
+  viewToken++;
+  const exercises = shuffle(picked).map(({ q, c }) => Object.assign({}, q.ex, { review: true, courseId: c.id }));
+  session = { course: picked[0].c, index: 0, isPractice: true, mixed: true, lesson: { title: "Repaso rápido", exercises }, step: 0, correct: 0, xp: 0 };
+  renderExercise();
+}
 const wrongQuestions = course => (course.bank || []).filter(q => q.wrong);
 function startPractice(courseId) {
   const course = state.courses.find(c => c.id === courseId);
@@ -2181,24 +2331,26 @@ function startPractice(courseId) {
   renderExercise();
 }
 function finishPractice() {
-  const { course, correct, lesson, xp } = session;
+  const { course, correct, lesson, xp, mixed } = session;
   state.lives = Math.min(MAX_LIVES, state.lives + 1);
   if (lesson.exercises.length) { todayDaily().practice++; registerActivity(); }
   claimRewards();
   save();
   session = null;
   syncXP();
-  show(`<div class="state"><div style="font-size:4rem">💪</div><h1>¡Práctica terminada!</h1>
+  show(`<div class="state"><div style="font-size:4rem">${mixed ? "🧠" : "💪"}</div><h1>${mixed ? "¡Repaso terminado!" : "¡Práctica terminada!"}</h1>
     <p>${correct}/${lesson.exercises.length} aciertos · +${xp} XP · ❤️ +1</p>
-    <div class="row"><button class="btn ghost" id="homeAgain">Inicio</button><button class="btn" id="courseAgain">Ver el curso</button></div></div>`);
+    <div class="row"><button class="btn ghost" id="homeAgain">Inicio</button><button class="btn" id="courseAgain">${mixed ? "🧠 Otro repaso" : "Ver el curso"}</button></div></div>`);
   $("#homeAgain").onclick = renderHome;
-  $("#courseAgain").onclick = () => renderCourse(course.id);
+  $("#courseAgain").onclick = () => mixed ? startReview() : renderCourse(course.id);
   playSound("win");
 }
 
 /* ===================== Pantalla principal ===================== */
 let attachments = [];   // Archivos leídos para el curso que se está preparando.
-let draft = { topic: "", level: LEVELS[0], lang: "es-ES", total: 12, length: "normal" };
+let draft = { topic: "", level: LEVELS[0], lang: "es-ES", total: 12, length: "normal", endless: false };
+const ENDLESS_MAX = 2000;
+const courseMax = c => c && c.endless ? ENDLESS_MAX : MAX_COURSE;
 
 const completedCount = c => Object.keys(c.completed).length;
 /* Nota de cada tema: mejor porcentaje de aciertos. Sin estudiar cuenta como 0. */
@@ -2254,6 +2406,14 @@ function renderHome() {
       <h1>¿Qué quieres <em>aprender hoy</em>?</h1>
       <p class="muted">Escribe cualquier tema y NEXUS conectará las ideas en tu propio camino.</p>
     </div>
+    <div class="tiles">
+      <button class="tile t-goals" id="goalsBtn" aria-label="Retos, práctica y logros"><span>🎯</span><b>Retos</b><em>✅ ${todayDaily().claimed.length}/${todayDaily().ids.length}</em></button>
+      <button class="tile t-shop" id="shopBtn" aria-label="Tienda"><span>🛒</span><b>Tienda</b><em>💎 ${state.gems}</em></button>
+      <button class="tile t-rank" id="rankingBtn" aria-label="Clasificación"><span>🏆</span><b>Ranking</b><em>Nv ${levelOf(state.xp)}</em></button>
+      <button class="tile t-stats" id="statsBtn" aria-label="Mis estadísticas"><span>📈</span><b>Stats</b><em>🔥 ${currentStreak()}</em></button>
+    </div>
+    ${(() => { const c = state.courses.find(x => x.id === state.last); return c && pendingCount(c) > 0 ? `<button class="resume" id="resumeBtn"><span>▶️</span><div><small>Continuar donde lo dejaste</small><b>${esc(c.emoji)} ${esc(c.title)}</b></div></button>` : ""; })()}
+    <details class="newc" id="newCourse" ${state.courses.length ? "" : "open"}><summary><span>＋</span> Nuevo curso</summary>
     <form class="card" id="courseForm">
       <textarea class="field" id="topic" rows="3" placeholder="Ej.: fotosíntesis, Roma antigua, o explica qué quieres practicar de tus apuntes..." aria-label="Tema o instrucciones del curso">${esc(draft.topic)}</textarea>
       <div class="muted counter" id="counter"></div>
@@ -2271,16 +2431,14 @@ function renderHome() {
       <div class="chips">${[6, 12, 18, 24].map(n => `<button type="button" class="chip preset" data-n="${n}"aria-label="${n} lecciones">${n}<span class="word">&nbsp;lecciones</span></button>`).join("")}</div>
       <label for="length">Duración de cada lección</label>
       <select class="field" id="length">${lengthOptions(draft.length)}</select>
+      <label class="endless-opt"><input type="checkbox" id="endless" ${draft.endless ? "checked" : ""}><span>♾️ <b>Curso infinito</b><small>Las lecciones se amplían solas, cada vez más difíciles. Ideal para idiomas.</small></span></label>
       <button class="btn primary full" style="margin-top:18px">✨ Crear mi curso</button>
       <div class="chips">
         ${["Inteligencia artificial", "Finanzas personales", "Astronomía", "Historia del arte"].map(t => `<button type="button" class="chip topic-chip">${t}</button>`).join("")}
       </div>
-    </form>
+    </form></details>
     ${chestCard()}
-    <button class="btn ghost full" id="goalsBtn" style="margin-top:12px">🎯 Retos, práctica y logros · ${Math.min(state.xpLog[dayString()] || 0, state.goal)}/${state.goal} XP</button>
-    <button class="btn ghost full" id="statsBtn" style="margin-top:12px">📈 Mis estadísticas</button>
-    <button class="btn ghost full" id="rankingBtn" style="margin-top:12px">🏆 Clasificación · Nivel ${levelOf(state.xp)}</button>
-    <div class="section-head"><h2>Mis cursos</h2><button class="chip" id="newFolder">📁 Nueva carpeta</button></div>
+    <div class="section-head"><h2>Mis cursos</h2><button class="chip" id="newFolder" aria-label="Nueva carpeta">📁 ＋</button></div>
     ${state.courses.length >= 4 ? '<input class="field" id="courseSearch" type="search" placeholder="🔍 Buscar entre mis cursos" aria-label="Buscar entre mis cursos" style="margin-bottom:12px">' : ""}
     ${state.courses.length || state.xp ? "" : `<div class="card welcome"><h3>👋 Bienvenido a NEXUS</h3>
       <ol><li><b>Escribe un tema</b> o sube tus apuntes.</li><li><b>Aprende y practica</b> lección a lección, con ejercicios variados.</li><li><b>Gana XP, racha y gemas</b>, gasta en la tienda y sube en la clasificación.</li></ol></div>`}
@@ -2294,7 +2452,7 @@ function renderHome() {
 
   const form = $("#courseForm");
   const readDraft = () => {
-    draft = { topic: $("#topic").value, level: $("#level").value, lang: $("#lang").value, total: Number($("#total").value), length: $("#length").value };
+    draft = { topic: $("#topic").value, level: $("#level").value, lang: $("#lang").value, total: Number($("#total").value), length: $("#length").value, endless: $("#endless").checked };
     $("#totalOut").textContent = draft.total;
     $("#counter").textContent = draft.topic.length.toLocaleString("es") + " caracteres";
     $$(".preset").forEach(p => p.classList.toggle("on", Number(p.dataset.n) === draft.total));
@@ -2324,6 +2482,8 @@ function renderHome() {
   $("#goalsBtn").onclick = renderGoals;
   if ($("#chestBtn")) $("#chestBtn").onclick = openChest;
   $("#statsBtn").onclick = openStats;
+  if ($("#resumeBtn")) $("#resumeBtn").onclick = () => { renderCourse(state.last); setTimeout(() => $(".path .node.current")?.scrollIntoView({ block: "center" }), 50); };
+  $("#shopBtn").onclick = () => openShop("supplies", "hello");
   $$("[data-open]").forEach(b => b.onclick = () => renderCourse(b.dataset.open));
   $$("[data-rename-course]").forEach(b => b.onclick = () => {
     const course = state.courses.find(c => c.id === b.dataset.renameCourse);
@@ -2396,11 +2556,11 @@ function buildMaterial() {
 }
 
 const courseCard = c => `
-    <div class="card course">
-      <div class="emoji">${esc(c.emoji)}</div>
+    <div class="card course" style="--p:${Math.round(completedCount(c) / totalLessons(c) * 100)}">
+      <div class="emoji" data-e="${esc(c.emoji)}">${esc(c.emoji)}</div>
       <button class="open" data-open="${esc(c.id)}">
         <strong>${esc(c.title)}</strong>
-        <span class="muted">${esc(c.level)} · ${esc(LANGS[c.lang])} · ${completedCount(c)}/${totalLessons(c)}</span>
+        <span class="muted">${completedCount(c)}/${totalLessons(c)} · ${esc(LANGS[c.lang])}</span>
         <div class="track"><i style="width:${completedCount(c) / totalLessons(c) * 100}%"></i></div>
       </button>
       <div class="course-tools">
@@ -2417,11 +2577,11 @@ function courseList() {
     return `<details class="folder" data-folder="${esc(f.id)}" ${f.open ? "open" : ""}>
       <summary>📁 ${esc(f.name)} (${items.length})</summary>
       <div class="folder-tools"><button class="chip" data-rename="${esc(f.id)}">✏️ Renombrar</button><button class="chip" data-remove-folder="${esc(f.id)}">🗑️ Quitar carpeta</button></div>
-      ${items.map(courseCard).join("") || '<p class="muted note">Vacía. Pulsa 📁 en un curso para meterlo aquí.</p>'}
+      ${items.length ? `<div class="cgrid">${items.map(courseCard).join("")}</div>` : '<p class="muted note">Vacía. Pulsa 📁 en un curso para meterlo aquí.</p>'}
     </details>`;
   }).join("");
   const loose = state.courses.filter(c => !inFolder(c)).map(courseCard).join("");
-  return folders + loose || '<p class="muted">Todavía no tienes cursos. ¡Crea el primero!</p>';
+  return folders + (loose ? `<div class="cgrid">${loose}</div>` : "") || '<p class="muted">Todavía no tienes cursos. ¡Crea el primero!</p>';
 }
 
 function folderNameModal(title, current, onSave) {
@@ -2488,6 +2648,7 @@ function bindFolders() {
 
 async function createCourse() {
   const { topic, level, lang, length } = draft;
+  const endless = !!draft.endless;
   const token = ++viewToken;
   let request = topic.trim();
   let material = buildMaterial();
@@ -2515,7 +2676,7 @@ async function createCourse() {
     const id = uid();
     try { await matPut(id, material); savedMat.add(id); matCache.set(id, material); } catch (e) { console.warn("El material se guardará con el curso", e); }
     if (token !== viewToken) { matDel(id).catch(() => {}); savedMat.delete(id); matCache.delete(id); return; }
-    const course = Object.assign(data, { id, topic: request || "estudiar el material adjunto", material, notes, files: attachments.map(a => a.name), level, lang, length, completed: {}, exams: {}, cache: {} });
+    const course = Object.assign(data, { id, topic: request || "estudiar el material adjunto", material, notes, files: attachments.map(a => a.name), level, lang, length, completed: {}, exams: {}, cache: {}, endless });
     state.courses.unshift(course);
     draft.topic = "";
     attachments = [];
@@ -2533,16 +2694,17 @@ function extendPrompt(course, count) {
   const round = Math.max(0, ...course.modules.map(m => m.round || 0)) + 1;
   return `Eres un diseñador instruccional experto. Amplía un curso existente con contenido NUEVO y claramente MÁS DIFÍCIL.
 Curso: ${course.title}. Petición original: ${course.topic}. Nivel inicial: ${course.level}. Ampliación número ${round}.
-Lecciones ya impartidas: ${allLessons(course).map(l => l.title).join("; ")}.${course.material ? materialBlock(overview(course, 12000)) : ""}
+Lecciones ya impartidas${allLessons(course).length > 60 ? " (las 60 más recientes)" : ""}: ${allLessons(course).slice(-60).map(l => l.title).join("; ")}.${course.material ? materialBlock(overview(course, 12000)) : ""}
 No repitas lecciones: profundiza con aplicaciones, análisis, casos complejos y relaciones entre ideas, en dificultad creciente.
 Escribe todo en ${LANGS[course.lang]} (${course.lang}).
 Exactamente ${count} lecciones en ${sizes.length} módulo(s), con este número de lecciones por módulo: ${sizes.join(", ")}.
-Responde SOLO con JSON: {"title":"${course.title.replace(/["\\]/g, "")}","modules":[{"title":"...","lessons":[{"title":"título corto","objective":"qué aprenderá"}]}]}`;
+${KIND_RULE}
+Responde SOLO con JSON: {"title":"${course.title.replace(/["\\]/g, "")}","modules":[{"title":"...","lessons":[{"title":"título corto","objective":"qué aprenderá","kind":"${KIND_LIST}"}]}]}`;
 }
 
 async function extendCourse(courseId, count) {
   const course = state.courses.find(c => c.id === courseId);
-  if (!course || totalLessons(course) + count > MAX_COURSE) return;
+  if (!course || totalLessons(course) + count > courseMax(course)) return;
   const token = ++viewToken;
   const before = course.modules.length;
   showLoading("Ampliando tu curso...", count + " lecciones nuevas y más avanzadas");
@@ -2560,6 +2722,27 @@ async function extendCourse(courseId, count) {
   }
 }
 
+// Curso infinito: cuando quedan pocas lecciones por hacer, se añaden más en segundo plano.
+const growing = new Set();
+const pendingCount = c => totalLessons(c) - completedCount(c);
+async function growEndless(course) {
+  if (!course.endless || growing.has(course.id) || pendingCount(course) > 4 || totalLessons(course) + 4 > ENDLESS_MAX) return;
+  if (course.growFailedAt && Date.now() - course.growFailedAt < 60000) return;
+  growing.add(course.id);
+  const before = course.modules.length;
+  try {
+    const data = await askAI(extendPrompt(course, 4), d => validateCourse(d, 4), () => {});
+    if (course.modules.length === before) {
+      const round = Math.max(0, ...course.modules.map(m => m.round || 0)) + 1;
+      course.modules.push(...data.modules.map(m => Object.assign(m, { round })));
+      delete course.growFailedAt;
+      save();
+      if (viewCourseId === course.id && !session && $(".path")) renderCourse(course.id, true);
+    }
+  } catch (e) { course.growFailedAt = Date.now(); console.warn("No se pudo ampliar el curso infinito", e.message); }
+  finally { growing.delete(course.id); }
+}
+
 /* ===================== Repaso de preguntas anteriores ===================== */
 const BANK_LIMIT = 80;
 const REVIEW_COUNT = { short: 1, normal: 2, long: 3 };
@@ -2568,7 +2751,7 @@ const questionKey = ex => ex.type + "|" + (ex.question || ex.statement || ex.sen
 function remember(course, ex, lessonIndex, ok) {
   const bank = course.bank = course.bank || [];
   const clean = Object.assign({}, ex);
-  delete clean.review;
+  delete clean.review; delete clean.courseId;
   const found = bank.find(q => questionKey(q.ex) === questionKey(clean));
   if (found) {
     found.wrong = !ok;
@@ -2584,15 +2767,15 @@ function remember(course, ex, lessonIndex, ok) {
 }
 
 // Primero las falladas y, después, las menos repasadas.
-function pickReview(course, index) {
+function pickReview(course, index, times = 1) {
   return shuffle((course.bank || []).filter(q => q.lesson < index))
     .sort((a, b) => (b.wrong - a.wrong) || (a.seen - b.seen))
-    .slice(0, REVIEW_COUNT[course.length] || REVIEW_COUNT.normal)
+    .slice(0, (REVIEW_COUNT[course.length] || REVIEW_COUNT.normal) * times)
     .map(q => Object.assign({}, q.ex, { review: true }));
 }
 function withReview(course, index, lesson) {
   const exercises = lesson.exercises.slice();
-  pickReview(course, index).forEach(ex => exercises.splice(1 + Math.floor(Math.random() * exercises.length), 0, ex));
+  pickReview(course, index, kindOf(course, index) === "repaso" ? 3 : 1).forEach(ex => exercises.splice(1 + Math.floor(Math.random() * exercises.length), 0, ex));
   return Object.assign({}, lesson, { exercises });
 }
 
@@ -2609,11 +2792,13 @@ function examUnlocked(course, m) {
 }
 const courseFinished = c => completedCount(c) === totalLessons(c) && c.modules.every((_, m) => examPassed(c, m));
 
-function renderCourse(courseId) {
+let viewCourseId = null;
+function renderCourse(courseId, keepScroll) {
   viewToken++;
   session = null;
   const course = state.courses.find(c => c.id === courseId);
   if (!course) return renderHome();
+  const scrollY = window.scrollY;
   const swing = Math.min(70, Math.round(window.innerWidth * 0.16));
   const offsets = [0, swing, 0, -swing];
   const total = totalLessons(course);
@@ -2626,10 +2811,11 @@ function renderCourse(courseId) {
       const open = isUnlocked(course, i);
       const partial = course.completed[i] === 1;
       const status = partial ? "partial" : done ? "done" : open ? "current" : "locked";
-      return `<div class="node-wrap" style="left:${offsets[i % 4]}px">
-        <button class="node ${status}" data-lesson="${i}" ${open ? "" : "disabled"}
+      const kind = kindOf(course, i);
+      return `<div class="node-wrap" style="left:${offsets[i % 4]}px;--k:${KINDS[kind].color}">
+        <button class="node k-node ${status}" data-kind="${kind}" data-ic="${KINDS[kind].icon}" data-lesson="${i}" ${open ? "" : "disabled"}
           aria-label="Lección ${i + 1}: ${esc(l.title)}${partial ? " (completada con fallos)" : done ? " (perfecta)" : open ? "" : " (bloqueada)"}">${partial ? "✔️" : done ? "⭐" : open ? "▶️" : "🔒"}</button>
-        <small class="${open ? "" : "muted"}">${esc(l.title)}</small>${done ? `<span class="stars" aria-label="${stars(lessonScore(course, i))} de 3 estrellas">${"★".repeat(stars(lessonScore(course, i)))}${"☆".repeat(3 - stars(lessonScore(course, i)))}</span>` : ""}</div>`;
+        <small class="${open ? "" : "muted"}">${esc(l.title)}</small><span class="kind-tag" style="--k:${KINDS[kind].color}">${KINDS[kind].icon} ${KINDS[kind].label}</span>${done ? `<span class="stars" aria-label="${stars(lessonScore(course, i))} de 3 estrellas">${"★".repeat(stars(lessonScore(course, i)))}${"☆".repeat(3 - stars(lessonScore(course, i)))}</span>` : ""}</div>`;
     }).join("");
     const passed = examPassed(course, mi);
     const ready = examUnlocked(course, mi);
@@ -2648,7 +2834,9 @@ function renderCourse(courseId) {
       ${course.files?.length ? `<p class="muted note">📎 Basado en: ${esc(course.files.join(", "))}</p>` : ""}
       <div class="track" style="margin-top:12px"><i style="width:${completedCount(course) / total * 100}%"></i></div>
       <p><b>${completedCount(course)}/${total}</b> lecciones completadas ${courseFinished(course) ? "· 🏆 ¡Curso terminado!" : ""}</p>
+      <div class="kind-legend">${Array.from(new Set(allLessons(course).map((_, i) => kindOf(course, i)))).map(k => `<span style="--k:${KINDS[k].color}">${KINDS[k].icon} ${KINDS[k].label}</span>`).join("")}</div>
       <p class="legend"><span class="dot gold"></span>Perfecta <span class="dot blue"></span>Completada con fallos (repítela para el dorado)</p>
+      <button class="chip" id="notesBtn" style="margin-top:8px">📓 Apuntes${Object.keys(course.apuntes || {}).length ? " (" + Object.keys(course.apuntes).length + ")" : ""}</button>
       <button class="chip" id="shareBtn" style="margin-top:8px">📤 Compartir este curso (sin mi progreso)</button>
       <label for="courseLength">Duración de las próximas lecciones</label>
       <select class="field" id="courseLength">${lengthOptions(course.length || "normal")}</select>
@@ -2658,16 +2846,28 @@ function renderCourse(courseId) {
     <div>${modules}</div>
     <div class="card">
       <h3>➕ Seguir avanzando</h3>
-      <p class="muted">Añade lecciones más difíciles. Incluirán preguntas anteriores para repasar.</p>
+      <p class="muted">${course.endless ? "♾️ Este curso es infinito: se amplía solo al acercarte al final. Aquí puedes pedir más por adelantado." : "Añade lecciones más difíciles. Incluirán preguntas anteriores para repasar."}</p>
+      <label class="endless-opt"><input type="checkbox" id="endlessToggle" ${course.endless ? "checked" : ""}><span>♾️ <b>Curso infinito</b><small>Se amplía solo, sin límite de lecciones.</small></span></label>
       <div class="row">
         <select class="field" id="moreCount" aria-label="Número de lecciones nuevas">
           ${[3, 4, 6, 8, 12].map(n => `<option value="${n}" ${n === 4 ? "selected" : ""}>${n} lecciones</option>`).join("")}</select>
-        <button class="btn primary" id="moreBtn" ${total + 3 > MAX_COURSE ? "disabled" : ""}>Generar</button>
+        <button class="btn primary" id="moreBtn" ${total + 3 > courseMax(course) ? "disabled" : ""}>Generar</button>
       </div>
     </div>
   `);
-  $("#moreBtn").onclick = () => extendCourse(course.id, Math.min(Number($("#moreCount").value), MAX_COURSE - total));
+  $("#moreBtn").onclick = () => extendCourse(course.id, Math.min(Number($("#moreCount").value), courseMax(course) - total));
   $("#backBtn").onclick = renderHome;
+  viewCourseId = courseId;
+  $("#endlessToggle").onchange = e => { course.endless = e.target.checked; save(); if (course.endless) growEndless(course); };
+  // Botón flotante: salta a la siguiente lección por hacer.
+  const nextNode = () => $(".path .node.current");
+  if (nextNode()) {
+    document.body.insertAdjacentHTML("beforeend", '<button class="next-fab" id="nextFab" aria-label="Ir a mi siguiente lección">⏭️ <span>Continuar</span></button>');
+    $("#nextFab").onclick = () => { const n = nextNode(); if (!n) return; n.scrollIntoView({ behavior: "smooth", block: "center" }); n.classList.remove("pulse"); void n.offsetWidth; n.classList.add("pulse"); };
+  }
+  if (keepScroll) window.scrollTo(0, scrollY);
+  growEndless(course);
+  $("#notesBtn").onclick = () => renderNotes(course.id);
   $("#shareBtn").onclick = () => shareCourse(course);
   $("#infBtn").onclick = () => startInfinite(course.id);
   $("#duelBtn").onclick = () => openDuelSetup(course.id);
@@ -2763,9 +2963,11 @@ function renderTheory() {
     ${lessonHeader(0)}
     <article class="card">
       <h2>${esc(lesson.title)}</h2>
+      ${kindPill(kindOf(course, session.index))}
       <p>${esc(lesson.intro)}</p>
       <div class="row">
         <button class="btn blue" id="ttsBtn" ${canSpeak ? "" : "disabled"}>🔊 Escuchar</button>
+        <button class="btn ghost" id="tutorTheory">🤔 No lo entiendo</button>
         <a class="btn red" target="_blank" rel="noopener noreferrer"
            href="https://www.youtube.com/results?search_query=${encodeURIComponent(lesson.youtubeQuery)}">▶ Ver vídeo explicativo en YouTube</a>
       </div>
@@ -2780,6 +2982,7 @@ function renderTheory() {
   $("#startBtn").onclick = () => renderExercise();
   const text = [lesson.title, lesson.intro, ...lesson.points.map(p => p.heading + ". " + p.text)]
     .map(s => s.trim()).filter(Boolean).map(s => /[.!?。！？]$/.test(s) ? s : s + ".").join(" ");
+  $("#tutorTheory").onclick = () => openTutor(course, lesson.title + "\n" + lesson.intro + "\n" + lesson.points.map(p => p.heading + " " + p.text).join("\n"));
   $("#ttsBtn").onclick = e => e.currentTarget.dataset.on ? stopSpeech() : speak(text, course.lang);
   loadImage(lesson, course);
   renderDiagram(lesson.mermaid);
@@ -2960,6 +3163,7 @@ function finishExam() {
     if (firstTime) state.stats.exams++;
     if (firstTime) { addXP(50); state.gems += 30; }
     bonus = registerActivity();
+    todayDaily().exam++;
   }
   claimRewards();
   save();
@@ -3015,7 +3219,7 @@ function drawHelpers(box, ex) {
   const bar = $("#helpers");
   if (session.mode) { bar.innerHTML = `<span class="chip">${session.mode === "infinite" ? "♾️ Un fallo y se acaba" : "⚔️ Duelo: sin comodines"}</span>`; return; }
   if (session.isExam) { bar.innerHTML = '<span class="chip">📝 Examen: sin comodines</span>'; return; }
-  if (session.isPractice) { bar.innerHTML = '<span class="chip">🎯 Práctica: no gasta vidas</span>'; return; }
+  if (session.isPractice) { bar.innerHTML = `<span class="chip">${session.mixed ? "🧠 Repaso rápido" : "🎯 Práctica"}: no gasta vidas</span>`; return; }
   const current = session;
   const fourOptions = ex.type === "multiple" || ex.type === "listen";
   const paint = () => {
@@ -3455,7 +3659,7 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
   const exam = !!session.isExam;
   let shielded = false;
   state.answers.total++;
-  if (ok) state.answers.ok++;
+  if (ok) { state.answers.ok++; todayDaily().correct++; }
   if (ok) {
     session.correct++;
     if (!exam && !session.mode) { const points = session.isPractice ? 5 : 10; session.xp += points; addXP(points); }
@@ -3464,7 +3668,7 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
     else state.lives = Math.max(0, state.lives - 1);
   }
   const answered = session.lesson.exercises[session.step];
-  if (!exam) remember(session.course, answered, answered.review ? 0 : session.index, ok);
+  if (!exam) remember(state.courses.find(c => c.id === answered.courseId) || session.course, answered, answered.review ? 0 : session.index, ok);
   else if (!ok) remember(session.course, answered, moduleStart(session.course, session.module + 1) - 1, ok);
   save();
   renderStats();
@@ -3478,12 +3682,77 @@ function resolve(ok, explanation, correctText, correctLabel = "Respuesta correct
     ${shielded ? "<p>🛡️ Tu escudo ha evitado perder una vida.</p>" : ""}
     ${ok ? "" : `<p><b>${esc(correctLabel)}</b> ${esc(correctText)}</p>`}
     <p>${esc(explanation)}</p>
+    ${ok || exam || session.mode === "duel" ? "" : '<button class="chip" id="tutorBtn">🤔 Explícamelo mejor</button>'}
     <button class="btn full ${ok ? "" : "red"}" id="nextBtn" style="margin-top:14px">${session.nextLabel ? session.nextLabel(ok) : last ? (exam ? "Ver resultado" : (session.isPractice ? "Terminar práctica" : "Terminar lección")) : "Continuar"}</button>
   </div>`;
   const current = session;
   $("#nextBtn").onclick = () => { if (current.advance) return current.advance(ok); current.step++; renderExercise(); };
+  if ($("#tutorBtn")) $("#tutorBtn").onclick = () => openTutor(current.course, exerciseContext(current.lesson.exercises[current.step] || {}) + "\n" + explanation + "\n" + correctText);
   $("#nextBtn").focus({ preventScroll: true });
   $("#feedback").scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+}
+
+/* ===================== Tutor: "explícamelo mejor" ===================== */
+function tutorPrompt(course, context) {
+  return `Eres un tutor paciente. Un alumno de nivel ${course.level} no ha entendido esto del curso "${course.title}":
+<contenido>${context.slice(0, 2500)}</contenido>
+Explícalo de otra forma, más sencilla y con una analogía cotidiana, y termina con un ejemplo concreto. Máximo 130 palabras, sin listas ni títulos.
+Escribe en ${LANGS[course.lang]} (${course.lang}). Variante: ${uid()}.
+Responde SOLO con JSON: {"text":"la explicación"}`;
+}
+function openTutor(course, context) {
+  const run = async () => {
+    openModal(`<h2>🤔 Otra explicación</h2><div id="tutorBody" class="muted" aria-live="polite">Pensando una forma más sencilla de explicarlo...</div>
+      <div class="row"><button class="btn ghost" id="tutorClose">Cerrar</button></div>`);
+    $("#tutorClose").onclick = closeModal;
+    try {
+      const data = await askAI(tutorPrompt(course, context), d => { need(d && isText(d.text)); return d; }, secs => { const b = $("#tutorBody"); if (b) b.textContent = `Los servicios de IA están ocupados. Reintentando en ${secs} s...`; });
+      if (!$("#tutorBody")) return;
+      $("#tutorBody").classList.remove("muted");
+      $("#tutorBody").innerHTML = data.text.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("");
+      $("#tutorClose").insertAdjacentHTML("beforebegin", '<button class="btn" id="tutorAgain">🔄 Otra explicación</button>');
+      $("#tutorAgain").onclick = run;
+    } catch (e) {
+      if ($("#tutorBody")) $("#tutorBody").textContent = "No se pudo conseguir la explicación ahora mismo. Inténtalo de nuevo en un momento.";
+    }
+  };
+  run();
+}
+const exerciseContext = ex => [ex.question || ex.sentence || ex.statement || ex.audio || "", ex.correct || ex.answer || "", ex.explanation || ""].filter(x => typeof x === "string").join("\n");
+
+/* ===================== Apuntes: la teoría de cada lección completada ===================== */
+const NOTES_LIMIT = 150;
+function saveNotes(course, index, lesson) {
+  if (!lesson || !Array.isArray(lesson.points)) return;
+  // Si hay más de NOTES_LIMIT, se olvidan las lecciones más antiguas (índices más bajos).
+  const notes = course.apuntes = course.apuntes || {};
+  notes[index] = { t: String(lesson.title || "").slice(0, 120), i: String(lesson.intro || "").slice(0, 400), p: lesson.points.slice(0, 8).map(x => [String(x.heading || "").slice(0, 100), String(x.text || "").slice(0, 900)]) };
+  Object.keys(notes).slice(0, Math.max(0, Object.keys(notes).length - NOTES_LIMIT)).forEach(k => delete notes[k]);
+}
+function notesText(course, list) {
+  return course.title + "\n\n" + list.map(([i, n]) => `${Number(i) + 1}. ${n.t}\n${n.i}\n` + n.p.map(([h, t]) => (h ? h + ": " : "") + t).join("\n")).join("\n\n");
+}
+function renderNotes(courseId, query = "") {
+  viewToken++;
+  session = null;
+  const course = state.courses.find(c => c.id === courseId);
+  if (!course) return renderHome();
+  const all = Object.entries(course.apuntes || {}).sort((a, b) => a[0] - b[0]);
+  const q = normalize(query);
+  const list = all.filter(([, n]) => !q || normalize(n.t + " " + n.i + " " + n.p.map(x => x.join(" ")).join(" ")).includes(q));
+  show(`<div class="no-print"><button class="btn ghost" id="backBtn">← ${esc(course.title)}</button></div>
+    <h2 style="margin-top:20px">📓 Apuntes · ${esc(course.emoji)} ${esc(course.title)}</h2>
+    ${all.length ? `<div class="no-print"><input class="field" id="noteSearch" type="search" placeholder="🔍 Buscar en mis apuntes" value="${esc(query)}" aria-label="Buscar en mis apuntes">
+    <div class="row" style="margin:10px 0"><button class="btn ghost" id="notePrint">🖨️ Imprimir / PDF</button><button class="btn ghost" id="noteCopy">📋 Copiar todo</button></div></div>` : ""}
+    ${list.map(([i, n]) => `<article class="card note-card"><h3>${Number(i) + 1}. ${esc(n.t)}</h3>${kindPill(kindOf(course, Number(i)))}${n.i ? `<p class="muted">${esc(n.i)}</p>` : ""}
+      ${n.p.map(([h, t]) => `<p>${h ? `<b>${esc(h)}.</b> ` : ""}${esc(t)}</p>`).join("")}</article>`).join("") ||
+      `<p class="muted">${all.length ? "Nada coincide con tu búsqueda." : "Aquí aparecerá la teoría de cada lección que completes, para repasarla sin conexión."}</p>`}`);
+  $("#backBtn").onclick = () => renderCourse(courseId);
+  if (all.length) {
+    $("#noteSearch").oninput = e => { renderNotes(courseId, e.target.value); const el = $("#noteSearch"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); };
+    $("#notePrint").onclick = () => window.print();
+    $("#noteCopy").onclick = () => navigator.clipboard?.writeText(notesText(course, list)).then(() => toast("📋 Apuntes copiados"), () => toast("No se pudo copiar"));
+  }
 }
 
 /* ===================== Fin de lección ===================== */
@@ -3509,11 +3778,13 @@ function finishLesson() {
   course.scores = course.scores || {};
   course.scores[index] = Math.max(lessonScore(course, index) * (before ? 1 : 0), Math.round(correct / lesson.exercises.length * 100));
   delete course.cache[index]; // Al repetir se generan ejercicios nuevos.
+  saveNotes(course, index, lesson);
+  state.last = course.id;
   state.lives = MAX_LIVES;
   gems += registerActivity();
   state.stats.lessons++;
-  todayDaily().lessons++;
-  if (perfect) { state.stats.perfect++; todayDaily().perfect++; }
+  countLesson(course.id, index, perfect);
+  if (perfect) state.stats.perfect++;
   claimRewards();
   save();
   session = null;
@@ -3775,7 +4046,7 @@ function openStats() {
 
 // Un curso se puede compartir sin tu progreso: quien lo recibe empieza de cero.
 function shareCourse(course) {
-  const copy = Object.assign({}, course, { id: uid(), folder: undefined, completed: {}, exams: {}, scores: {}, bank: [], cache: {} });
+  const copy = Object.assign({}, course, { id: uid(), folder: undefined, completed: {}, exams: {}, scores: {}, bank: [], cache: {}, apuntes: undefined });
   const url = URL.createObjectURL(new Blob([JSON.stringify({ app: "NEXUS", courses: [copy], folders: [] })], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
@@ -3812,7 +4083,9 @@ function mergeProgress(data) {
   ["w", "l", "d"].forEach(k => { state.duel[k] = Math.max(state.duel[k] || 0, Number(data.duel?.[k]) || 0); });
   if (data.daily?.day === dayString()) {
     const mine = todayDaily();
-    ["lessons", "perfect", "practice"].forEach(k => { mine[k] = Math.max(mine[k], Number(data.daily[k]) || 0); });
+    ["lessons", "perfect", "practice", "correct", "infinite", "duel", "exam"].forEach(k => { mine[k] = Math.max(mine[k], Number(data.daily[k]) || 0); });
+    mine.done = [...new Set([...mine.done, ...(Array.isArray(data.daily.done) ? data.daily.done : [])])];
+    (Array.isArray(data.daily.ids) ? data.daily.ids : []).forEach(id => { if (MISSIONS.some(m => m.id === id) && !mine.ids.includes(id)) mine.ids.push(id); });
     mine.claimed = [...new Set([...mine.claimed, ...(data.daily.claimed || [])])];
   }
   const valid = data.courses.filter(c => !gone.has(c?.id)).filter(c => c && typeof c.id === "string" && isText(c.title) && LANGS[c.lang] &&
@@ -3829,6 +4102,7 @@ function mergeProgress(data) {
         if (!mine.completed[i] || value === 2) mine.completed[i] = value;
       });
       mine.exams = Object.assign({}, mine.exams, c.exams);
+      if (c.apuntes && typeof c.apuntes === "object") mine.apuntes = Object.assign({}, c.apuntes, mine.apuntes);
       if (c.infinite) mine.infinite = { best: Math.max(mine.infinite?.best || 0, c.infinite.best || 0), runs: Math.max(mine.infinite?.runs || 0, c.infinite.runs || 0) };
       mine.scores = Object.assign({}, c.scores, mine.scores);
       Object.keys(c.scores || {}).forEach(i => { if (c.scores[i] > (mine.scores[i] || 0)) mine.scores[i] = c.scores[i]; });
@@ -3927,12 +4201,15 @@ function openSettings() {
     <div id="testOut"></div>
     ${connected && puterPausedUntil() ? `<p class="muted note">⏸️ Puter está en pausa hasta las ${new Date(puterPausedUntil()).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })} porque no respondía (quizá sin puntos). <button class="chip" id="puterResume">Reactivar ahora</button></p>` : ""}
     <div class="row"><button class="btn blue" id="puterToggle">${connected ? "Desconectar Puter" : "Conectar cuenta gratuita (opcional)"}</button></div>
-    <details style="margin-top:16px"><summary>Avanzado: usar mi propia clave de Gemini</summary>
+    <details style="margin-top:16px"><summary>Avanzado: más IAs con mis propias claves gratuitas</summary>
+    <p class="muted note">Opcional. Con una cuenta gratuita en estos servicios NEXUS tiene más vías y se traba menos. La clave se guarda solo en este dispositivo.</p>
     <form id="keyForm">
       <label for="keyInput">API Key de Gemini (opcional)</label>
       <input class="field" type="password" id="keyInput" autocomplete="off" value="${esc(saved)}">
-      <label style="font-weight:500"><input type="checkbox" id="showKey"> Mostrar clave</label>
-      <button class="btn full">Guardar clave</button>
+      ${KEYED.map(k => `<label for="key_${k.id}">${k.name} <a href="${k.link}" target="_blank" rel="noopener noreferrer" style="font-weight:500">(conseguir clave)</a></label>
+      <input class="field extra-key" type="password" id="key_${k.id}" data-id="${k.id}" autocomplete="off" value="${esc(storageGet(keyedKey(k.id)) || "")}">`).join("")}
+      <label style="font-weight:500"><input type="checkbox" id="showKey"> Mostrar claves</label>
+      <button class="btn full">Guardar claves</button>
     </form></details>
     <label>Copia de tu progreso (incluye tu acceso a la clasificación: no la compartas)</label>
     <div class="row">
@@ -3961,7 +4238,7 @@ function openSettings() {
     }
     connectPuter().then(openSettings).catch(() => { button.textContent = "No se pudo conectar. Reintentar"; });
   };
-  $("#showKey").onchange = e => { $("#keyInput").type = e.target.checked ? "text" : "password"; };
+  $("#showKey").onchange = e => { $$("#keyForm input.field").forEach(i => { i.type = e.target.checked ? "text" : "password"; }); };
   $("#mClose").onclick = closeModal;
   $("#mExport").onclick = exportProgress;
   $("#mImport").onclick = () => $("#mFile").click();
@@ -3971,6 +4248,7 @@ function openSettings() {
     const key = $("#keyInput").value.trim();
     if (key) storageSet(API_KEY_KEY, key);
     else storageRemove(API_KEY_KEY);
+    $$(".extra-key").forEach(i => { const v = i.value.trim(); if (v) storageSet(keyedKey(i.dataset.id), v); else storageRemove(keyedKey(i.dataset.id)); });
     closeModal();
   };
   $("#mReset").onclick = () => confirmModal("¿Borrar todo el progreso?", "Se eliminarán cursos, XP y racha. No se puede deshacer.", "Borrar todo", () => {
